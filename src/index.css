@@ -1,0 +1,77 @@
+@import '@fontsource-variable/geist';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Home page colors. Explainer pages override these under html.explainer. */
+:root {
+  --bg: #fafafa;
+  --surface: #ffffff;
+  --ink: #18181b;
+  --body: #34343b;
+  --muted: #52525b;
+  --border: #e4e4e7;
+  --chip: #f4f4f5;
+  --accent: #18181b;
+  --on-accent: #fafafa;
+  --shadow: 24 24 27;
+  /* The whole site is light only, whatever the visitor's system setting. */
+  color-scheme: light;
+}
+
+html:not(.explainer) {
+  scroll-padding-top: 5rem;
+}
+
+html:not(.explainer) body {
+  background-color: var(--bg);
+  color: var(--body);
+  -webkit-font-smoothing: antialiased;
+}
+
+html:not(.explainer) :focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Long unbroken strings (URLs, stack names) wrap instead of widening the page. */
+html:not(.explainer) :is(h1, h2, h3, p, li, a) {
+  overflow-wrap: break-word;
+}
+
+/* The hero fades in once on load. Opacity only, so it stays under reduced motion. */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+.fade-in {
+  animation: fade-in 200ms ease-out both;
+}
+
+/* Blocks rise into place while they enter the bottom of the screen, tied to the
+   scrollbar rather than a timer. --i offsets each item so lists cascade.
+   Reduced motion swaps this for a one-time fade (see Reveal in src/home/motion.jsx).
+   It finishes once the block's top is a quarter of the screen up, so anything being
+   read is fully opaque: a range tied to the block's height left tall cards faded. */
+@keyframes rise {
+  from {
+    opacity: 0.5;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry calc(var(--i, 0) * 6%) entry calc(25vh + var(--i, 0) * 3%);
+    }
+  }
+}

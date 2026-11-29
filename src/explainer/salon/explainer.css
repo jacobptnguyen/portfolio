@@ -1,0 +1,88 @@
+/* Explainer pages are light only and use the system font, the same one the apps
+   they explain use. main.jsx adds the explainer class to <html>. */
+html.explainer {
+  --bg: #f6f8fa;
+  --surface: #ffffff;
+  --ink: #0e1419;
+  --body: #36424c;
+  --muted: #55626d;
+  --border: #d3dce3;
+  --chip: #ebf0f4;
+  --accent: #0e1419;
+  --on-accent: #ffffff;
+  --grid: rgba(14, 20, 25, 0.06);
+  color-scheme: light;
+  scroll-behavior: smooth;
+}
+
+html.explainer body {
+  background-color: var(--bg);
+  color: var(--body);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Long unbroken tokens (URLs) wrap rather than widen the page. */
+html.explainer :is(h1, h2, h3, p, li, a) {
+  overflow-wrap: break-word;
+}
+
+/* In-page jumps clear the fixed nav (70px with its floating margin). */
+html.explainer section[id] {
+  scroll-margin-top: 70px;
+}
+
+html.explainer :focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+.caret {
+  display: inline-block;
+  width: 0.5ch;
+  height: 0.9em;
+  margin-left: 0.15em;
+  vertical-align: -0.08em;
+  background: var(--accent);
+  animation: blink 1.1s steps(1) infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.explainer {
+    scroll-behavior: auto;
+  }
+  .caret {
+    animation: none;
+  }
+  html.explainer *,
+  html.explainer *::before,
+  html.explainer *::after {
+    transition-duration: 180ms !important;
+  }
+}
+
+/* The beam's pulse: a short dash that slides from the start of the line to past its
+   end, then rests until the next run. Offsets are fractions of the line's length. */
+html.explainer .beam-pulse {
+  stroke-dasharray: 0.16 1.2;
+  stroke-dashoffset: 0.16;
+  animation-name: beam-pulse;
+  animation-timing-function: cubic-bezier(0.45, 0, 0.25, 1);
+  animation-iteration-count: infinite;
+}
+@keyframes beam-pulse {
+  0% {
+    stroke-dashoffset: 0.16;
+  }
+  76% {
+    stroke-dashoffset: -1;
+  }
+  100% {
+    stroke-dashoffset: -1;
+  }
+}
