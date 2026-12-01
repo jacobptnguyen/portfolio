@@ -8,16 +8,25 @@ export const hook = {
   title: 'Salon Calendar',
   problem:
     'Ten stylists, ten paper books. Nobody could see the whole day, so double bookings and "who has this client?" mix-ups kept customers waiting, and some walked out.',
-  solution: 'One calendar in one place, as easy to write on as paper. 125+ real appointments booked.',
+  solution: 'One calendar in one place, as easy to write on as paper. 300+ real appointments booked.',
 }
 
 export const demo = {
   heading: 'One month on one screen',
-  body: 'This is what the front desk sees. Each day is a box. Click a day and write in it, the same way you would on paper.',
+  body: "My uncle books appointments in Salon Calendar at the salon's front desk almost every day. Each day is a box. Click one and write in it, the same way he would on paper.",
   cta: 'Try it yourself',
 }
 
-// A month of sample bookings for the rebuilt calendar (November 2026, today = 27).
+// The photo scene 2 opens on, and the note that the screen in it shows the demo.
+export const photo = {
+  src: '/images/salon-front-desk.jpg',
+  alt: "A man standing at the salon's front desk, with the calendar open on the computer beside him.",
+  caption:
+    "The calendar on screen is the public demo with sample bookings, not the shop's real appointments.",
+}
+
+// The rebuilt calendar's bookings (November 2026, today = 27), copied from the demo on
+// the photo's screen so the rebuilt one can fade in over it unnoticed.
 // Today stays empty: the page zooms into it and scene 3 types into it.
 export const month = {
   name: 'November 2026',
@@ -25,15 +34,26 @@ export const month = {
   days: 30,
   today: 27,
   entries: {
-    3: [['10:00', 'Color'], ['2:30', 'Full set']],
-    6: [['9:30', 'Cut']],
-    10: [['11:00', 'Perm']],
-    12: [['9:45', 'Trim'], ['12:00', 'Style']],
-    14: [['1:00', 'Blowout']],
-    18: [['10:30', 'Cut']],
-    20: [['2:00', 'Perm'], ['4:30', 'Color']],
-    24: [['11:45', 'Blowout']],
-    28: [['9:30', 'Color'], ['11:00', 'Updo'], ['3:00', 'Cut']],
+    1: [['10:45', 'Color']],
+    2: [['11:30', 'Blowout'], ['2:00', 'Perm']],
+    3: [['10:45', 'Updo'], ['1:00', 'Perm'], ['3:30', 'Trim']],
+    5: [['3:30', 'Updo']],
+    6: [['9:30', 'Full set'], ['11:30', 'Style']],
+    7: [['10:45', 'Style'], ['1:00', 'Cut'], ['3:30', 'Color']],
+    9: [['1:00', 'Color']],
+    10: [['9:30', 'Perm'], ['2:00', 'Blowout']],
+    11: [['10:45', 'Trim'], ['1:00', 'Updo'], ['3:30', 'Perm']],
+    13: [['10:45', 'Updo']],
+    14: [['11:30', 'Full set'], ['2:00', 'Style']],
+    15: [['10:45', 'Color'], ['1:00', 'Style'], ['3:30', 'Cut']],
+    17: [['3:30', 'Color']],
+    18: [['9:30', 'Blowout'], ['11:30', 'Perm']],
+    19: [['10:45', 'Perm'], ['1:00', 'Trim'], ['3:30', 'Updo']],
+    21: [['1:00', 'Updo']],
+    22: [['10:45', 'Style'], ['1:00', 'Full set']],
+    23: [['10:45', 'Cut'], ['1:00', 'Color'], ['3:30', 'Style']],
+    25: [['10:45', 'Color']],
+    26: [['11:30', 'Blowout'], ['2:00', 'Perm']],
   },
 }
 

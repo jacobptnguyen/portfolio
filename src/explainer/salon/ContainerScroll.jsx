@@ -1,10 +1,17 @@
 import { useLayoutEffect, useRef, useState } from 'react'
-import { easeInOut, motion, useMotionValueEvent, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion'
-import Monitor from './Monitor'
+import { easeInOut, motion, useMotionValue, useMotionValueEvent, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion'
+import FrontDesk, { Caption } from './FrontDesk'
 import { STAGE_TOP, useMedia } from './handoff'
 
-// Pin the scene only where the monitor and the text fit side by side on one screen.
+// Pin the scene only where the photo and the text fit side by side on one screen.
 const WIDE = '(min-width: 1024px) and (min-height: 620px)'
+
+// Parts of the zoom, as fractions of it: the caption leaves as soon as the zoom starts,
+// and the room fades away while the calendar squares up, before the photo blurs.
+const FADE = [0.02, 0.4]
+const CAPTION_OUT = [0, 0.06]
+// The photo is 3:2. Capping its width this way keeps it and its caption on a short screen.
+const FIT_HEIGHT = `min(100%, calc((100svh - ${STAGE_TOP}px - 120px) * 1.5))`
 
 // Smooths raw scroll progress so the motion glides instead of stepping with each wheel tick.
 const SPRING = { stiffness: 140, damping: 30, restDelta: 0.0005 }
@@ -15,7 +22,7 @@ export const WIDE_T = {
   tilt: [0, 0.12],
   settle: [0.08, 0.19],
   asideIn: [0.12, 0.21],
-  reveal: [0.13, 0.25],
+  reveal: [0.19, 0.29],
   zoom: [0.32, 0.46],
   panel: [0.32, 0.36],
   appear: [0.47, 0.51],
@@ -29,7 +36,7 @@ export const WIDE_T = {
 const WIDE_END = 0.84
 const NARROW_T = {
   tilt: [0, 0.12],
-  reveal: [0.12, 0.28],
+  reveal: [0.2, 0.3],
   zoom: [0.33, 0.52],
   appear: [0.54, 0.6],
   typing: [0.6, 0.9],
@@ -47,7 +54,7 @@ function offsetIn(el, ancestor) {
 }
 
 // Where today's cell ends up when the zoom stops, in stage pixels. Wide screens center
-// it in the monitor's own column, so the words beside it never move. Narrow screens give
+// it in the photo's own column, so the words beside it never move. Narrow screens give
 // it the full width under the heading.
 function placeWide(sw, sh, slot) {
   const w = Math.min(560, slot.w * 0.86)
@@ -58,12 +65,13 @@ function placeNarrow(sw) {
   return { w, cx: sw / 2, cy: (h) => 156 + h / 2 }
 }
 
-// Zooms into today's cell by laying the monitor out wider each frame instead of scaling
-// a picture of it, so text and lines stay sharp all the way in. Everything inside the
-// monitor is sized in % or cqw, so it all grows with the width. The zoom stops on a
-// close-up with today's cell at the spot place() picks, and `target` reports that spot
-// so the card can be drawn exactly on top of it. The slot keeps the monitor's resting
-// size in the layout while the monitor itself is absolutely positioned and free to
+// Zooms into today's cell by laying the photo and the calendar over its screen out wider
+// each frame instead of scaling a picture of them, so the calendar's text and lines stay
+// sharp all the way in. Everything inside is sized in % or cqw, so it all grows with the
+// width. The photo itself does blur as it grows, so it fades out early in the zoom. The
+// zoom stops on a close-up with today's cell at the spot place() picks, and `target`
+// reports that spot so the card can be drawn exactly on top of it. The slot keeps the photo's resting
+// size in the layout while the photo itself is absolutely positioned and free to
 // grow past it.
 function useCellZoom(z, place) {
   const stageRef = useRef(null)
@@ -81,7 +89,7 @@ function useCellZoom(z, place) {
       const zoom = zoomRef.current
       const cell = todayRef.current
       if (!stage || !slot || !zoom || !cell) return
-      // At the resting width, how tall the monitor is and where the cell sits in it.
+      // At the resting width, how tall the photo is and where the cell sits in it.
       // Both scale linearly with the width, so one measurement covers every frame.
       const ratio = zoom.offsetHeight / zoom.offsetWidth
       const w0 = slot.offsetWidth
@@ -146,18 +154,18 @@ function useCellZoom(z, place) {
   }
 }
 
-// The monitor scene, with scene 3 played on the same pinned screen.
-// screen(reveal, todayRef) fills the monitor. reveal is a 0 to 1 motion value, or null
-// when motion is reduced and the finished screen should show at once.
-// still is the reduced motion version of the words beside the monitor.
-// words({ p, t }) is the column beside the monitor on wide screens, where t is WIDE_T.
+// The front desk scene, with scene 3 played on the same pinned screen.
+// screen(reveal, todayRef) is laid over the photo's screen, where reveal is a 0 to 1
+// motion value. With reduced motion the photo shows as taken, with nothing over it.
+// still is the reduced motion version of the words beside the photo.
+// words({ p, t }) is the column beside the photo on wide screens, where t is WIDE_T.
 // layer({ p, t, wide, target }) is drawn over the close-up, where target is today's
 // cell in stage pixels. rest({ p, t }) follows the pinned stage on narrow screens.
 // onLanded(target) reports where the card sits on wide screens.
 export default function ContainerScroll({ screen, still, words, intro, layer, rest, onLanded }) {
   const reduce = useReducedMotion()
   const wide = useMedia(WIDE)
-  if (reduce) return <Still screen={screen} aside={still} />
+  if (reduce) return <Still aside={still} />
   return wide ? (
     <Pinned screen={screen} words={words} layer={layer} onLanded={onLanded} />
   ) : (
@@ -165,19 +173,24 @@ export default function ContainerScroll({ screen, still, words, intro, layer, re
   )
 }
 
-function Still({ screen, aside }) {
+function Still({ aside }) {
+  const rest = useMotionValue(0)
   return (
     <div className="mx-auto grid max-w-[1240px] items-center gap-12 px-4 py-24 sm:px-8 lg:grid-cols-[1.6fr_1fr]">
-      <Monitor>{screen(null, null)}</Monitor>
+      <div>
+        <FrontDesk fade={rest} />
+        <Caption />
+      </div>
       {aside}
     </div>
   )
 }
 
-// Wide screens: the stage pins under the top bar. The monitor arrives large and tilted,
+// Wide screens: the stage pins under the top bar. The photo arrives large and tilted,
 // lays flat and settles into the left column while the words slide in on the right.
-// Then it zooms into today's cell, the card opens and fills as you scroll, and the words
-// beside it change in place for each scene.
+// The rebuilt calendar fades in over the photo's screen, then the camera zooms into
+// today's cell while the room fades away. The card opens and fills as you scroll, and
+// the words beside it change in place for each scene.
 function Pinned({ screen, words, layer, onLanded }) {
   const t = WIDE_T
   const ref = useRef(null)
@@ -187,7 +200,7 @@ function Pinned({ screen, words, layer, onLanded }) {
   const p = useSpring(useTransform(scrollYProgress, (v) => v * WIDE_END), SPRING)
 
   const rotateX = useTransform(p, t.tilt, [22, 0])
-  // 1.5 and 35% put the left column's monitor back at about 85vw, centered in the stage.
+  // 1.5 and 35% put the left column's photo back at about 85vw, centered in the stage.
   const scale = useTransform(p, t.settle, [1.5, 1], { ease: easeInOut })
   const x = useTransform(p, t.settle, ['35%', '0%'], { ease: easeInOut })
   const wordsX = useTransform(p, t.asideIn, ['60vw', '0vw'], { ease: easeInOut })
@@ -195,6 +208,8 @@ function Pinned({ screen, words, layer, onLanded }) {
   const z = useTransform(p, t.zoom, [0, 1])
   const panel = useTransform(p, t.panel, [0, 1])
   const appear = useTransform(p, t.appear, [0, 1])
+  const fade = useTransform(z, FADE, [0, 1])
+  const captionOpacity = useTransform(z, CAPTION_OUT, [1, 0])
   const zoom = useCellZoom(z, placeWide)
 
   // Report where the card sits, for scene 4's first frame.
@@ -220,12 +235,16 @@ function Pinned({ screen, words, layer, onLanded }) {
         style={{ top: STAGE_TOP, height: `calc(100svh - ${STAGE_TOP}px)` }}
       >
         <div className="mx-auto grid w-full max-w-[1240px] grid-cols-[1.6fr_1fr] items-center gap-12 px-8">
-          <motion.div style={{ x, scale, rotateX, transformPerspective: 1400 }} className="relative z-10">
+          <motion.div
+            style={{ x, scale, rotateX, transformPerspective: 1400, maxWidth: FIT_HEIGHT }}
+            className="relative z-10 w-full justify-self-center"
+          >
             <div ref={zoom.refs.slotRef} className="relative" style={zoom.slotStyle}>
               <motion.div ref={zoom.refs.zoomRef} className={zoom.zoomClass} style={zoom.zoomStyle}>
-                <Monitor>{screen(reveal, zoom.refs.todayRef)}</Monitor>
+                <FrontDesk fade={fade}>{screen(reveal, zoom.refs.todayRef)}</FrontDesk>
               </motion.div>
             </div>
+            <Caption style={{ opacity: captionOpacity }} />
           </motion.div>
           <motion.div className="relative z-30" style={{ x: wordsX }} onFocus={finish}>
             {/* Solid ground behind the words, so the zooming calendar never runs under them. */}
@@ -255,8 +274,8 @@ function Layer({ appear, children }) {
   )
 }
 
-// Narrow or short screens: the words come first, then the monitor pins in the middle
-// of the screen, lays flat, shows the rebuilt calendar and zooms into today's cell,
+// Narrow or short screens: the words come first, then the photo pins in the middle
+// of the screen, lays flat, takes on the rebuilt calendar and zooms into today's cell,
 // where the card opens and fills as you scroll. The rest of scene 3 follows the pin.
 function Inline({ screen, intro, layer, rest }) {
   const t = NARROW_T
@@ -269,6 +288,8 @@ function Inline({ screen, intro, layer, rest }) {
   const reveal = useTransform(p, t.reveal, [0, 1])
   const z = useTransform(p, t.zoom, [0, 1])
   const appear = useTransform(p, t.appear, [0, 1])
+  const fade = useTransform(z, FADE, [0, 1])
+  const captionOpacity = useTransform(z, CAPTION_OUT, [1, 0])
   const zoom = useCellZoom(z, placeNarrow)
 
   return (
@@ -288,12 +309,16 @@ function Inline({ screen, intro, layer, rest }) {
           className="sticky flex items-center overflow-hidden px-4 sm:px-8"
           style={{ top: STAGE_TOP, height: `calc(100svh - ${STAGE_TOP}px)` }}
         >
-          <motion.div style={{ rotateX, scale, transformPerspective: 1000 }} className="mx-auto w-full max-w-3xl">
+          <motion.div
+            style={{ rotateX, scale, transformPerspective: 1000, maxWidth: FIT_HEIGHT }}
+            className="mx-auto w-full max-w-3xl"
+          >
             <div ref={zoom.refs.slotRef} className="relative" style={zoom.slotStyle}>
               <motion.div ref={zoom.refs.zoomRef} className={zoom.zoomClass} style={zoom.zoomStyle}>
-                <Monitor>{screen(reveal, zoom.refs.todayRef)}</Monitor>
+                <FrontDesk fade={fade}>{screen(reveal, zoom.refs.todayRef)}</FrontDesk>
               </motion.div>
             </div>
+            <Caption style={{ opacity: captionOpacity }} />
           </motion.div>
           <Layer appear={appear}>{layer({ p, t, wide: false, target: zoom.target })}</Layer>
         </div>

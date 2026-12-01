@@ -18,7 +18,7 @@ export default function IntoDemo() {
   return (
     <section id="demo" aria-labelledby="demo-heading" className="relative overflow-x-clip">
       <ContainerScroll
-        screen={(reveal, todayRef) => (reveal ? <Screen reveal={reveal} todayRef={todayRef} /> : <MiniMonth />)}
+        screen={(reveal, todayRef) => <Screen reveal={reveal} todayRef={todayRef} />}
         still={<Copy />}
         intro={<Copy />}
         words={({ p, t }) => <Words p={p} t={t} toSaving={toSaving} />}
@@ -78,12 +78,17 @@ function Rest({ p, t }) {
   return <ReadingRest done={allTyped(typing)} />
 }
 
-// The calendar shows from the start. Today's cell then picks up the accent ring that
-// marks it for the zoom.
+// The rebuilt calendar fades in over the one on the photo's screen. Today's cell then
+// picks up the accent ring that marks it for the zoom.
 function Screen({ reveal, todayRef }) {
+  const opacity = useTransform(reveal, [0, 0.6], [0, 1])
   const ringIn = useTransform(reveal, [0.72, 1], [0, 1])
   const ringScale = useTransform(reveal, [0.72, 1], [1.3, 1])
-  return <MiniMonth todayRef={todayRef} ringStyle={{ opacity: ringIn, scale: ringScale }} />
+  return (
+    <motion.div className="h-full w-full" style={{ opacity }}>
+      <MiniMonth todayRef={todayRef} ringStyle={{ opacity: ringIn, scale: ringScale }} />
+    </motion.div>
+  )
 }
 
 function Copy() {

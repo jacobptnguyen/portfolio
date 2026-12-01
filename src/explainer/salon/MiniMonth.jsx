@@ -18,7 +18,9 @@ export default function MiniMonth({ ringStyle, todayRef }) {
       className="h-full w-full bg-white"
       style={{ containerType: 'inline-size', color: INK }}
     >
-      <div aria-hidden="true" className="flex h-full flex-col px-[2.2cqw] pb-[1cqw] pt-[1.7cqw]">
+      {/* The base size is in cqw too, so a day's first line never takes more room than its
+          own text, which would push the bookings out of a small cell. */}
+      <div aria-hidden="true" className="flex h-full flex-col px-[2.2cqw] pb-[1cqw] pt-[1.7cqw] text-[1.15cqw]">
         <div className="flex items-center gap-[1.2cqw]">
           <span className="text-[3.3cqw] font-bold leading-none tracking-[-0.03em]">{month.name}</span>
           <span className="rounded-[0.45cqw] border-[0.16cqw] border-current px-[0.8cqw] py-[0.45cqw] text-[1.7cqw] font-bold leading-none">
