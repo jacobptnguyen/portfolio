@@ -129,27 +129,55 @@ export const experience = [
   },
 ]
 
+// The two salon projects sit side by side above the deck, in the order they were built.
+export const salon = {
+  title: "Two tools for my family's nail salon",
+  cards: [
+    {
+      id: 'salon-menu',
+      title: 'Salon Menu',
+      subtitle: 'A phone menu customers open from a QR code',
+      stat: { value: '450+', label: 'Unique visitors' },
+      stack: ['React', 'Vite', 'Tailwind CSS', 'JavaScript', 'Framer Motion', 'react-zoom-pan-pinch', 'Vercel Web Analytics', 'Vercel'],
+      bullets: [
+        "Reached **450+** unique visitors with a QR-code menu that replaced a salon's single shared swatch binder, where one customer browsing left everyone else waiting. Built the gallery as **30+** independently pinch-zoomable, pannable, and rotatable cards on one screen",
+        'Resolved a scroll-vs-zoom gesture conflict by gating pan activation on zoom state, and built a swatch-color fallback for missing photos, keeping the static bundle backend-free and accessible (semantic buttons, reduced-motion support)',
+      ],
+      link: { label: 'Live demo', href: 'https://salon-menu-jade.vercel.app/' },
+      links: [{ label: 'GitHub', href: 'https://github.com/jacobptnguyen/salon-menu' }],
+      scenes: [
+        { src: '/images/salon-menu-station.jpg', alt: 'My mom at her nail station beside the printed QR code that opens the menu', position: '50% 30%' },
+        { src: '/images/salon-menu-gallery.jpg', alt: 'Salon Menu single-screen scrollable gallery of polish collections', position: '50% 0' },
+      ],
+    },
+    {
+      id: 'salon-calendar',
+      title: 'Salon Calendar',
+      subtitle: 'A shared booking calendar for the front desk',
+      stat: { value: '300+', label: 'Real appointments' },
+      stack: ['React', 'Vite', 'Tailwind CSS', 'Framer Motion', 'Supabase', 'PostgreSQL', 'Vercel'],
+      bullets: [
+        "Captured **300+** real appointments on one shared calendar that replaced a salon's stack of per-employee paper books, which gave no single view of the day and sat one coffee spill away from lost bookings. Syncs across every device instantly via Supabase Realtime",
+        "Engineered a time parser across **36** asserted cases, so staff type appointments exactly as they write them on paper ('230 Full set', '2;30', '2:30p', 24-hour). Stored plain date and time columns instead of timestamps, since UTC conversion silently shifts a booking to the wrong day",
+      ],
+      link: { label: 'How it works', href: '/salon-calendar/how-it-works' },
+      links: [
+        { label: 'Live demo', href: 'https://saloncalendar.vercel.app/' },
+        { label: 'GitHub', href: 'https://github.com/jacobptnguyen/salon_calendar' },
+      ],
+      scenes: [
+        { src: '/images/salon-front-desk.jpg', alt: "My uncle at the salon's front desk, with the calendar open on the computer beside him", position: '50% 40%' },
+        { src: '/images/salon-calendar.png', alt: 'Salon Calendar month view showing a full month of appointments', position: '0 0' },
+      ],
+    },
+  ],
+}
+
+// The deck below the salon pair, under its own heading.
+export const deckTitle = 'AI, ML, and full stack'
+
 // Ordered like the resume. `decisions` restate choices already named in the bullets.
 export const projects = [
-  {
-    id: 'salon-calendar',
-    name: 'Salon Calendar',
-    category: 'Web Apps',
-    stack: ['React', 'Vite', 'Tailwind CSS', 'Framer Motion', 'Supabase', 'PostgreSQL', 'Vercel'],
-    bullets: [
-      "Captured **300+** real appointments on one shared calendar that replaced a salon's stack of per-employee paper books, which gave no single view of the day and sat one coffee spill away from lost bookings. Syncs across every device instantly via Supabase Realtime",
-      "Engineered a time parser across **36** asserted cases, so staff type appointments exactly as they write them on paper ('230 Full set', '2;30', '2:30p', 24-hour). Stored plain date and time columns instead of timestamps, since UTC conversion silently shifts a booking to the wrong day",
-    ],
-    decisions: [
-      'One shared calendar instead of a book per employee, so the whole day is visible in one place',
-      'A time parser that reads appointments the way staff already write them on paper',
-      'Plain date and time columns instead of timestamps, so time zone conversion never moves a booking to the wrong day',
-    ],
-    image: { src: '/images/salon-calendar.png', alt: 'Salon Calendar month view showing a full month of appointments' },
-    demo: 'https://saloncalendar.vercel.app/',
-    github: 'https://github.com/jacobptnguyen/salon_calendar',
-    explainer: '/salon-calendar/how-it-works',
-  },
   {
     id: 'autofit',
     name: 'AutoFit',
@@ -170,68 +198,6 @@ export const projects = [
     },
     demo: 'https://auto-fit-pi.vercel.app',
     github: 'https://github.com/jacobptnguyen/AutoFit',
-  },
-  {
-    id: 'salon-menu',
-    name: 'Salon Menu',
-    category: 'Web Apps',
-    stack: ['React', 'Vite', 'Tailwind CSS', 'JavaScript', 'Framer Motion', 'react-zoom-pan-pinch', 'Vercel Web Analytics', 'Vercel'],
-    bullets: [
-      "Reached **450+** unique visitors with a QR-code menu that replaced a salon's single shared swatch binder, where one customer browsing left everyone else waiting. Built the gallery as **30+** independently pinch-zoomable, pannable, and rotatable cards on one screen",
-      'Resolved a scroll-vs-zoom gesture conflict by gating pan activation on zoom state, and built a swatch-color fallback for missing photos, keeping the static bundle backend-free and accessible (semantic buttons, reduced-motion support)',
-    ],
-    decisions: [
-      'Panning only turns on once a card is zoomed in, so scrolling the page and moving a photo never fight',
-      'A swatch color stands in when a photo is missing',
-      'A static site with no backend',
-    ],
-    image: { src: '/images/salon-menu-gallery.jpg', alt: 'Salon Menu single-screen scrollable gallery', fit: 'contain' },
-    demo: 'https://salon-menu-jade.vercel.app/',
-    github: 'https://github.com/jacobptnguyen/salon-menu',
-  },
-  {
-    id: 'pseudofy',
-    name: 'pseudofy',
-    category: 'Web Apps',
-    stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Claude API', 'Zod', 'GitHub API', 'Vercel'],
-    bullets: [
-      "Built a Next.js/TypeScript app that fetches a public repo's tree and file contents through the GitHub API and grades a file tree rebuilt from memory against the real code",
-      'Scored answers on a weighted rubric (**30%** structure, **40%** purpose, **30%** relationships) with per-file feedback marking each file matched, misplaced, or nonexistent, using Claude structured outputs validated with Zod. Users bring their own API key, kept only in their browser',
-    ],
-    decisions: [
-      'A weighted rubric that scores structure, purpose, and relationships separately',
-      'Claude structured outputs validated with Zod',
-      'Users bring their own API key, and it never leaves their browser',
-    ],
-    image: {
-      src: '/images/pseudofy.png',
-      fit: 'contain',
-      alt: 'pseudofy grading the salon-menu repo: a file tree rebuilt from memory on the left, an explanation of Gallery.jsx in the editor, and a score of 95 out of 100 with structure, purpose, and relationships sub-scores and written feedback on the right',
-    },
-    demo: 'https://pseudofy-gn4q.vercel.app',
-    github: 'https://github.com/jacobptnguyen/pseudofy',
-  },
-  {
-    id: 'rate-my-stuff',
-    name: 'Rate My Stuff',
-    category: 'Web Apps',
-    stack: ['React', 'TypeScript', 'React Router', 'Vite', 'Node.js', 'Express', 'MongoDB', 'Mongoose', 'Render'],
-    bullets: [
-      'Built a full-stack MERN app with a RESTful API in Node.js/Express covering full CRUD over items, ratings, comments, and images, persisted in MongoDB through Mongoose',
-      "Shipped a React/TypeScript frontend with React Router and Vite, including a validated form with live preview, a seed script that loads CC0 data from The Met's Open Access collection, and a system-aware theme that loads without a flash, deployed on Render",
-    ],
-    decisions: [
-      'A RESTful Express API with full CRUD, stored in MongoDB through Mongoose',
-      "A seed script that loads CC0 data from The Met's Open Access collection",
-      'A system-aware theme that loads without a flash',
-    ],
-    image: {
-      src: '/images/rate-my-stuff.png',
-      fit: 'contain',
-      alt: 'Rate My Stuff collection view showing a teapot rated 9/10 and a pocket watch rated 10/10 as cards',
-    },
-    demo: 'https://rate-my-stuff.onrender.com/',
-    github: 'https://github.com/jacobptnguyen/rate-my-stuff',
   },
   {
     id: 'delay-classifier',
@@ -274,6 +240,28 @@ export const projects = [
       alt: 'macro-chatbot showing a finished chicken and rice recipe followed by a macro summary of 525 kcal, 66 g protein, 42 g carbs, and 7.7 g fat',
     },
     github: 'https://github.com/jacobptnguyen/macro-chatbot',
+  },
+  {
+    id: 'rate-my-stuff',
+    name: 'Rate My Stuff',
+    category: 'Web Apps',
+    stack: ['React', 'TypeScript', 'React Router', 'Vite', 'Node.js', 'Express', 'MongoDB', 'Mongoose', 'Render'],
+    bullets: [
+      'Built a full-stack MERN app with a RESTful API in Node.js/Express covering full CRUD over items, ratings, comments, and images, persisted in MongoDB through Mongoose',
+      "Shipped a React/TypeScript frontend with React Router and Vite, including a validated form with live preview, a seed script that loads CC0 data from The Met's Open Access collection, and a system-aware theme that loads without a flash, deployed on Render",
+    ],
+    decisions: [
+      'A RESTful Express API with full CRUD, stored in MongoDB through Mongoose',
+      "A seed script that loads CC0 data from The Met's Open Access collection",
+      'A system-aware theme that loads without a flash',
+    ],
+    image: {
+      src: '/images/rate-my-stuff.png',
+      fit: 'contain',
+      alt: 'Rate My Stuff collection view showing a teapot rated 9/10 and a pocket watch rated 10/10 as cards',
+    },
+    demo: 'https://rate-my-stuff.onrender.com/',
+    github: 'https://github.com/jacobptnguyen/rate-my-stuff',
   },
 ]
 

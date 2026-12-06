@@ -38,7 +38,7 @@ const timing = steps.map((s, k) => {
 })
 const litAt = (p) => timing.filter((t) => p >= t.arrive - 0.002).length
 
-const spring = { stiffness: 150, damping: 30, mass: 0.35 }
+const spring = { stiffness: 150, damping: 30, mass: 0.35, restDelta: 0.0001 }
 
 export default function SaveFlow() {
   const reduce = useReducedMotion()

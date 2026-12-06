@@ -10,6 +10,7 @@ This site's own code, writing, and design are © 2026 Jacob Nguyen. Parts of it 
 | Experience timeline line and dots | Timeline | shadcn studio | https://21st.dev/@clevision/components/shadcn-studio-timeline-component-07 |
 | Card rows that swing upright on scroll, and the tilting monitor scene on the Salon Calendar page | Container Scroll Animation | Aceternity UI | https://21st.dev/@manuarora700/components/container-scroll-animation |
 | Projects screenshot deck | Flipping Website Screenshot Deck | kedhareswer | https://21st.dev/@kedhareswer/components/tumble-deck-showcase |
+| Salon project cards that open into a carousel on hover or tap | Reading Morph Card | kedhareswer | https://21st.dev/@kedhareswer/components/reading-morph-card |
 | Footer contact card (color bloom from the cursor) | Entry Point CTA | ham7a311 | https://21st.dev/@ham7a311/components/entry-point-cta |
 | Cursor tilt on cards, photo, and badges | Tilt | Motion Primitives | https://motion-primitives.com |
 | Salon Calendar page: animated beams, typing text, reading progress bar | Animated Beam, Typing Animation, Scroll Progress | Magic UI | https://magicui.design |
@@ -51,7 +52,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### 21st.dev components (navbar, screenshot deck, contact card)
+### 21st.dev components (navbar, screenshot deck, salon project cards, contact card)
 
 Each of these is published on 21st.dev under the MIT license. Where the author's own repository shows a copyright line, it is used. Otherwise the author is named by their 21st.dev handle.
 
@@ -59,7 +60,7 @@ Each of these is published on 21st.dev under the MIT license. Where the author's
 MIT License
 
 Copyright (c) laziekiki (Morphing Scroll Navbar)
-Copyright (c) kedhareswer (Flipping Website Screenshot Deck)
+Copyright (c) kedhareswer (Flipping Website Screenshot Deck, Reading Morph Card)
 Copyright (c) 2026 Hamza Al-Bulushi, ham7a311 (Entry Point CTA)
 
 Permission is hereby granted, free of charge, to any person obtaining a copy

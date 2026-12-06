@@ -215,7 +215,9 @@ function Sheet({ p, flip, z, sheet, flutter }) {
   const frontShade = useTransform(rotateX, [0, 90], [0, 0.22])
   const backShade = useTransform(rotateX, [90, 180], [0.2, 0])
   return (
-    <motion.div className="absolute inset-0" style={{ z, rotateX, transformOrigin: '50% 0', transformStyle: 'preserve-3d' }}>
+    // Kept on its own GPU layer for good. Otherwise Chrome hands the sheet back to normal
+    // painting once the scroll stops, sorts the 3D sheets differently, and a page pops through.
+    <motion.div className="absolute inset-0" style={{ z, rotateX, transformOrigin: '50% 0', transformStyle: 'preserve-3d', willChange: 'transform' }}>
       <div
         className={flutter ? 'hook-flutter absolute inset-0' : 'absolute inset-0'}
         style={{ '--fa': `${flutter?.amp ?? 0}deg`, '--fd': `${flutter?.dur ?? 3}s`, '--fdl': `${flutter?.delay ?? 0}s`, transformOrigin: '50% 0', transformStyle: 'preserve-3d' }}

@@ -1,9 +1,10 @@
 import { useRef, useState } from 'react'
 import { motion, useMotionValueEvent, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion'
 import { ArrowRight, ArrowUpRight, GithubLogo } from '@phosphor-icons/react'
-import { projects } from '../content'
+import { deckTitle, projects, salon } from '../content'
+import MorphCard from './MorphCard'
 import { Reveal, useMedia } from './motion'
-import { Bullets, Section, buttonPrimary, buttonSecondary } from './ui'
+import { Bullets, Section, Tag, buttonPrimary, buttonSecondary } from './ui'
 
 const n = projects.length
 
@@ -103,10 +104,13 @@ function Deck() {
 
   return (
     <div ref={ref} style={{ height: `${100 + (n - 1) * 70}vh` }}>
-      <div className="sticky top-0 flex h-[100dvh] items-center">
+      {/* The heading sits inside the pinned stage, right above the deck, and stays while it flips. */}
+      <div className="sticky top-0 h-[100dvh] pt-20">
+        <h3 className={`relative z-[60] ${groupTitle}`}>{deckTitle}</h3>
         <div className="grid w-full grid-cols-[1.15fr_1fr] items-center gap-12 xl:gap-16">
-          {/* The bottom margin leaves room for the card lying on the floor. */}
-          <div className="relative mb-[30%] mt-16 aspect-[16/10]" style={{ perspective: 1400, perspectiveOrigin: '50% -30%' }}>
+          {/* The top margin clears the cards stacked behind, which rise above the front one.
+              The bottom margin leaves room for the card lying on the floor. */}
+          <div className="relative mb-[30%] mt-24 aspect-[16/10]" style={{ perspective: 1400, perspectiveOrigin: '50% -30%' }}>
             {projects.map((p, i) => (
               <Card key={p.id} p={p} i={i} pos={pos} />
             ))}
@@ -144,6 +148,32 @@ function Deck() {
   )
 }
 
+const groupTitle = 'text-xl font-semibold tracking-tight text-ink md:text-2xl'
+
+function SalonPair() {
+  return (
+    <Reveal className="mb-6 md:mb-8">
+      <h3 className={groupTitle}>{salon.title}</h3>
+      {/* The opened card holds two full bullets, so it needs more height where lines wrap more. */}
+      <div className="mt-5 grid gap-10 [--card-h:700px] sm:[--card-h:600px] lg:grid-cols-2 lg:gap-8 xl:[--card-h:580px]">
+        {salon.cards.map(({ id, stack, ...card }) => (
+          <div key={id}>
+            <MorphCard width="100%" height="var(--card-h)" {...card} />
+            {/* Inline tags so text-wrap: balance can even out the rows and never strand one tag. */}
+            <ul aria-label={`${card.title} tech stack`} className="-mb-2 mt-4 [text-wrap:balance]">
+              {stack.map((t) => (
+                <li key={t} className="mb-2 mr-2 inline-block">
+                  <Tag>{t}</Tag>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </Reveal>
+  )
+}
+
 export default function Projects() {
   const reduce = useReducedMotion()
   // The pinned deck needs the screenshot and the text side by side on one screen.
@@ -151,19 +181,23 @@ export default function Projects() {
 
   return (
     <Section id="projects" title="Projects">
+      <SalonPair />
       {roomy && !reduce ? (
         <Deck />
       ) : (
-        <ol className="space-y-16">
-          {projects.map((p) => (
-            <Reveal as="li" key={p.id}>
-              <Shot p={p} />
-              <div className="mt-6">
-                <Text p={p} />
-              </div>
-            </Reveal>
-          ))}
-        </ol>
+        <>
+          <h3 className={`mb-5 mt-14 ${groupTitle}`}>{deckTitle}</h3>
+          <ol className="space-y-16">
+            {projects.map((p) => (
+              <Reveal as="li" key={p.id}>
+                <Shot p={p} />
+                <div className="mt-6">
+                  <Text p={p} />
+                </div>
+              </Reveal>
+            ))}
+          </ol>
+        </>
       )}
     </Section>
   )

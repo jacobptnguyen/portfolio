@@ -147,7 +147,9 @@ function ScrollHook() {
   // The timeline below was laid out on 0 to 1, and the gust finishes at 0.68.
   // Scroll only covers that much, so the scene ends the moment the pile is gone.
   const timeline = useTransform(scrollYProgress, (v) => v * 0.68)
-  const p = useSpring(timeline, { stiffness: 140, damping: 30, mass: 0.35 })
+  // The scene packs a lot into small slices of p, so the spring has to land on its own.
+  // At the default restDelta (0.01) it snaps the last stretch in one frame, which flickers.
+  const p = useSpring(timeline, { stiffness: 140, damping: 30, mass: 0.35, restDelta: 0.0001 })
 
   // Half the card's height, so the title starts dead center and rises as the card arrives.
   const shift = useMotionValue(0)

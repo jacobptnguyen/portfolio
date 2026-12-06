@@ -32,7 +32,7 @@ export function Section({ id, title, children, className = '' }) {
 }
 
 // Metrics in copy are wrapped in **double asterisks** and render bold.
-function rich(text) {
+export function rich(text) {
   return text.split(/\*\*(.+?)\*\*/).map((part, i) =>
     i % 2 ? (
       <strong key={i} className="whitespace-nowrap font-semibold text-ink">
