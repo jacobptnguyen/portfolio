@@ -23,30 +23,41 @@ const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2)
 const clamp01 = (v) => Math.min(Math.max(v, 0), 1)
 const span = (p, a, b) => clamp01((p - a) / (b - a))
 
-// Where the photo card and the phone rest, in stage pixels. Wide screens put the words
-// on the left and the picture on the right, narrow ones put the words above it.
+// Where the two photo cards and the phone rest, in stage pixels. Wide screens put the
+// words on the left and the pair of photos on the right, narrow ones put the words above
+// them. The station photo is the one the camera moves into, the chairs photo sits beside it.
 function layout(w, h, wide, slotH) {
-  let cx, top, avail
+  const gap = wide ? 20 : 12
+  let cx, top, avail, region
   if (wide) {
-    const box = Math.min(w, 1024)
+    const box = Math.min(w, 1152)
     const cw = box - 64
-    cx = (w - box) / 2 + 32 + cw * 0.75
-    avail = Math.min(h * 0.86, ((cw / 2 - 24) * 4) / 3)
+    region = cw * 0.6
+    cx = (w - box) / 2 + 32 + cw - region / 2
+    avail = h * 0.86
     top = (h - avail) / 2
   } else {
+    region = w - 40
+    cx = w / 2
     top = 20 + slotH + 24
     avail = h - top - 20
   }
-  const cardH = Math.min(avail, ((w - 40) * 4) / 3)
+  const cardW = Math.min((region - gap) / 2, avail * 0.75)
+  // Centred beside the words on wide screens, right under them on narrow ones.
+  const cardY = wide ? top + (avail - cardW / 0.75) / 2 : top
   const phoneH = Math.min(wide ? h * 0.88 : avail, MAX_PHONE * PHONE_RATIO)
   return {
     w,
     h,
-    card: { x: (cx ?? w / 2) - (cardH * 0.75) / 2, y: top + (avail - cardH) / 2, w: cardH * 0.75 },
-    phone: { x: (cx ?? w / 2) - phoneH / PHONE_RATIO / 2, y: wide ? (h - phoneH) / 2 : top, w: phoneH / PHONE_RATIO },
+    card: { x: cx - gap / 2 - cardW, y: cardY, w: cardW },
+    chairs: { x: cx + gap / 2, y: cardY, w: cardW },
+    phone: { x: cx - phoneH / PHONE_RATIO / 2, y: wide ? (h - phoneH) / 2 : top, w: phoneH / PHONE_RATIO },
     qr: (Math.min(w, h) * 0.78) / QR.size,
   }
 }
+
+// The chairs photo is landscape. Cropped to the same 3:4 card, this keeps the sign in frame.
+const CHAIRS_FOCUS = '68% 50%'
 
 // The photo at zoom t (0 = the card, 1 = the QR code filling the stage). The scale moves
 // on a log curve so the zoom feels even, and the visible window is the photo's own edge
@@ -108,13 +119,17 @@ function StillStation() {
     <section id="station" aria-labelledby="station-heading" className="px-5 py-20 sm:px-8 sm:py-28">
       <div className="mx-auto grid max-w-5xl items-center gap-10 lg:grid-cols-2">
         <StationText id="station-heading" />
-        <img
-          src={station.src}
-          alt={station.alt}
-          width={IMG.w}
-          height={IMG.h}
-          className="mx-auto aspect-[3/4] w-full max-w-sm rounded-[20px] object-cover"
-        />
+        <div className="grid grid-cols-2 gap-3 sm:gap-5">
+          <img src={station.src} alt={station.alt} width={IMG.w} height={IMG.h} className="aspect-[3/4] w-full rounded-[20px] object-cover" />
+          <img
+            src={station.chairs.src}
+            alt={station.chairs.alt}
+            width="900"
+            height="675"
+            className="aspect-[3/4] w-full rounded-[20px] object-cover"
+            style={{ objectPosition: CHAIRS_FOCUS }}
+          />
+        </div>
       </div>
       <div className="mx-auto mt-24 grid max-w-5xl items-center gap-10 lg:grid-cols-2">
         <DemoText />
@@ -156,6 +171,8 @@ function MovingStation() {
 
   // Act 1, the words step back and the camera moves into the code.
   const stationOpacity = useTransform(p, [0.05, 0.15], [1, 0])
+  // The chairs photo steps aside as the camera starts moving into the station's code.
+  const chairsOpacity = useTransform(p, [0.06, 0.14], [1, 0])
   const stationY = useTransform(p, [0.05, 0.15], [0, -16])
   const zoom = useTransform([p, geoMV], ([v, g]) => (g ? zoomAt(ease(span(v, 0.08, 0.5)), g) : null))
   const photoX = useTransform(zoom, (z) => z?.x ?? 0)
@@ -178,9 +195,10 @@ function MovingStation() {
   const stationVis = useHiddenWhenFaded(stationOpacity)
   const demoVis = useHiddenWhenFaded(demoOpacity)
   const photoVis = useHiddenWhenFaded(photoOpacity)
+  const chairsVis = useHiddenWhenFaded(chairsOpacity)
 
   const textBox = wide
-    ? 'absolute inset-0 mx-auto flex max-w-5xl items-center px-8 [&>*]:w-[44%]'
+    ? 'absolute inset-0 mx-auto flex max-w-6xl items-center px-8 [&>*]:w-[36%]'
     : 'absolute inset-x-5 top-5'
 
   return (
@@ -203,6 +221,26 @@ function MovingStation() {
               style={{ width: IMG.w, height: IMG.h, x: photoX, y: photoY, scale: photoScale, originX: 0, originY: 0 }}
             />
           </motion.div>
+
+          {geo && (
+            <motion.img
+              src={station.chairs.src}
+              alt={station.chairs.alt}
+              width="900"
+              height="675"
+              draggable={false}
+              className="absolute select-none rounded-[20px] object-cover"
+              style={{
+                left: geo.chairs.x,
+                top: geo.chairs.y,
+                width: geo.chairs.w,
+                height: geo.chairs.w / 0.75,
+                objectPosition: CHAIRS_FOCUS,
+                opacity: chairsOpacity,
+                visibility: chairsVis,
+              }}
+            />
+          )}
 
           {/* A camera's found-it frame around the code. */}
           {geo && (

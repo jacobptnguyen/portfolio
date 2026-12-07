@@ -73,6 +73,11 @@ export const station = {
   alt: 'My mom at her nail station. A wall rack of polish is behind her and the printed QR code stands beside her.',
   heading: 'A QR code at every station',
   body: 'Customers scan it with their own phone. There is no app to install, no account, and nothing to type.',
+  // A second spot the same sign stands, shown beside the station photo.
+  chairs: {
+    src: '/images/salon-menu-qr-code.jpg',
+    alt: 'The same printed QR code on the tray of a pedicure chair.',
+  },
 }
 
 export const demo = {
