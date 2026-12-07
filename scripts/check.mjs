@@ -12,7 +12,7 @@ mkdirSync(OUT, { recursive: true })
 const server = await preview({ preview: { port: 4179, strictPort: true }, logLevel: 'silent' })
 const origin = 'http://localhost:4179'
 // The home page plus every explainer page.
-const pages = { home: '/', salon: '/salon-calendar/how-it-works' }
+const pages = { home: '/', salon: '/salon-calendar/how-it-works', menu: '/salon-menu/how-it-works' }
 const browser = await chromium.launch()
 const problems = []
 
@@ -57,7 +57,11 @@ for (const [pageName, path] of Object.entries(pages)) {
           if (id && !document.getElementById(id)) out.push(`broken anchor: #${id}`)
         })
         document.querySelectorAll('img').forEach((img) => {
-          if (!img.complete || img.naturalWidth === 0) out.push(`broken image: ${img.src}`)
+          if (img.complete && img.naturalWidth > 0) return
+          // A lazy image that was never near the screen (say, low in a list that does not
+          // scroll) has not loaded yet. That is not broken, so its file is fetched below.
+          if (img.loading === 'lazy' && !img.complete) out.push(`lazy:${img.src}`)
+          else out.push(`broken image: ${img.src}`)
         })
         document.querySelectorAll('a, button, [role="tab"], input').forEach((el) => {
           const name = el.getAttribute('aria-label') || el.getAttribute('aria-labelledby') || el.textContent.trim() || el.title
@@ -109,7 +113,12 @@ for (const [pageName, path] of Object.entries(pages)) {
         }
         return out
       })
-      found.forEach(report)
+      for (const item of found) {
+        if (!item.startsWith('lazy:')) { report(item); continue }
+        const src = item.slice(5)
+        const res = await page.request.get(src).catch(() => null)
+        if (!res?.ok() || !res.headers()['content-type']?.startsWith('image/')) report(`broken image: ${src}`)
+      }
 
       // Viewport-sized shots are readable; a full-page phone shot is a sliver.
       const height = await page.evaluate(() => document.body.scrollHeight)

@@ -7,7 +7,8 @@ import TimeReading from './TimeReading'
 import SaveFlow from './SaveFlow'
 import TwoSites from './TwoSites'
 import Stack from './Stack'
-import { DEMO_URL, GITHUB_URL } from './content'
+import NextProject from '../NextProject'
+import { DEMO_URL, GITHUB_URL, next } from './content'
 import { HandoffContext } from './handoff'
 import Nav from '../../home/Nav'
 import Footer from '../../home/Footer'
@@ -40,6 +41,7 @@ export default function SalonExplainer() {
         </HandoffContext.Provider>
         <TwoSites />
         <Stack />
+        <NextProject {...next} />
       </main>
       <Footer />
     </div>

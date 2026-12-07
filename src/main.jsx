@@ -3,17 +3,20 @@ import ReactDOM from 'react-dom/client'
 import App from './App.jsx'
 import './index.css'
 
-// The explainer loads as its own chunk so the home page never pays for it.
-const SalonExplainer = lazy(() => import('./explainer/salon/SalonExplainer.jsx'))
-const isSalonExplainer = /^\/salon-calendar\/how-it-works\/?$/.test(window.location.pathname)
+// Each explainer loads as its own chunk so the home page never pays for it.
+const explainers = new Map([
+  ['salon-calendar', lazy(() => import('./explainer/salon/SalonExplainer.jsx'))],
+  ['salon-menu', lazy(() => import('./explainer/menu/MenuExplainer.jsx'))],
+])
+const Explainer = explainers.get(window.location.pathname.match(/^\/([\w-]+)\/how-it-works\/?$/)?.[1])
 
-if (isSalonExplainer) document.documentElement.classList.add('explainer')
+if (Explainer) document.documentElement.classList.add('explainer')
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
-    {isSalonExplainer ? (
+    {Explainer ? (
       <Suspense fallback={null}>
-        <SalonExplainer />
+        <Explainer />
       </Suspense>
     ) : (
       <App />

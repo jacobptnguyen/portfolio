@@ -15,10 +15,12 @@ This site's own code, writing, and design are © 2026 Jacob Nguyen. Parts of it 
 | Cursor tilt on cards, photo, and badges | Tilt | Motion Primitives | https://motion-primitives.com |
 | Salon Calendar page: animated beams, typing text, reading progress bar | Animated Beam, Typing Animation, Scroll Progress | Magic UI | https://magicui.design |
 | Salon Calendar page: sticky scroll scene | Sticky Scroll Reveal | Aceternity UI | https://ui.aceternity.com |
+| Salon Menu page: photos that scatter, form a circle, and morph into an arc on scroll (license not stated by the author) | Scroll Morph Hero | prashantsom75 | https://21st.dev/@prashantsom75/components/scroll-morph-hero |
+| Salon Menu page: the phone that holds the menu | Phone Scroll Hero (MIT) | Ruixen UI | https://21st.dev/@ruixen.ui/components/phone-scroll-hero |
 
 ## Open-source libraries
 
-React, Vite, Tailwind CSS, and Framer Motion (MIT), Phosphor Icons (MIT), the Geist font (SIL Open Font License 1.1), and Simple Icons (CC0). The build copies the full license text of every package bundled into the site, along with this file, to `/third-party-notices.txt` on the live site.
+React, Vite, Tailwind CSS, Framer Motion, and react-zoom-pan-pinch (MIT), Phosphor Icons (MIT), the Geist and Playfair Display fonts (SIL Open Font License 1.1), and Simple Icons (CC0). The build copies the full license text of every package bundled into the site, along with this file, to `/third-party-notices.txt` on the live site.
 
 ## Logos and badges
 

@@ -44,9 +44,8 @@ function Links({ p }) {
           <ArrowUpRight aria-hidden="true" weight="bold" className="size-4" />
         </a>
       )}
-      <a href={p.github} className={buttonSecondary}>
-        <GithubLogo aria-hidden="true" weight="fill" className="size-4" />
-        GitHub
+      <a href={p.github} aria-label={`${p.name} on GitHub`} className={`${buttonSecondary} w-11 !px-0`}>
+        <GithubLogo aria-hidden="true" weight="fill" className="size-5" />
       </a>
     </div>
   )

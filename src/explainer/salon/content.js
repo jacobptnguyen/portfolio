@@ -128,3 +128,12 @@ export const stack = {
     { id: 'vercel', name: 'Vercel', text: 'Free static hosting where each site gets its own settings, which is what makes the two sites above possible.' },
   ],
 }
+
+// The last block, pointing back at the project that came first.
+export const next = {
+  eyebrow: 'The project before this one',
+  text: 'Salon Menu came first. Its first version had four screens, customers got lost in them, and I cut it to one. That lesson is why this calendar works like paper.',
+  label: 'How Salon Menu works',
+  href: '/salon-menu/how-it-works',
+  image: { src: '/images/salon-menu-station.jpg', position: '50% 40%' },
+}

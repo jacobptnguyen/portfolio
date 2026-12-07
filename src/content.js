@@ -140,11 +140,14 @@ export const salon = {
       stat: { value: '450+', label: 'Unique visitors' },
       stack: ['React', 'Vite', 'Tailwind CSS', 'JavaScript', 'Framer Motion', 'react-zoom-pan-pinch', 'Vercel Web Analytics', 'Vercel'],
       bullets: [
-        "Reached **450+** unique visitors with a QR-code menu that replaced a salon's single shared swatch binder, where one customer browsing left everyone else waiting. Built the gallery as **30+** independently pinch-zoomable, pannable, and rotatable cards on one screen",
+        "Reached **450+** unique visitors with a QR-code menu that replaced a salon's shared swatch binders and racks, where one customer browsing left everyone else waiting. Built the gallery as **30+** independently pinch-zoomable, pannable, and rotatable cards on one screen",
         'Resolved a scroll-vs-zoom gesture conflict by gating pan activation on zoom state, and built a swatch-color fallback for missing photos, keeping the static bundle backend-free and accessible (semantic buttons, reduced-motion support)',
       ],
-      link: { label: 'Live demo', href: 'https://salon-menu-jade.vercel.app/' },
-      links: [{ label: 'GitHub', href: 'https://github.com/jacobptnguyen/salon-menu' }],
+      link: { label: 'How it works', href: '/salon-menu/how-it-works' },
+      links: [
+        { label: 'Live demo', href: 'https://salon-menu-jade.vercel.app/' },
+        { label: 'GitHub', href: 'https://github.com/jacobptnguyen/salon-menu' },
+      ],
       scenes: [
         { src: '/images/salon-menu-station.jpg', alt: 'My mom at her nail station beside the printed QR code that opens the menu', position: '50% 30%' },
         { src: '/images/salon-menu-gallery.jpg', alt: 'Salon Menu single-screen scrollable gallery of polish collections', position: '50% 0' },

@@ -1,0 +1,26 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "src/explainer/menu/Station.jsx"
+        ],
+        "createdAt": "2026-12-06T23:15:55.187Z",
+        "reason": "Claude decided: L221 is the four corner brackets of a QR scanner viewfinder, not a card accent"
+      },
+      {
+        "rule": "border-accent-on-rounded",
+        "value": "*",
+        "files": [
+          "src/explainer/menu/Station.jsx"
+        ],
+        "createdAt": "2026-12-06T23:15:55.205Z",
+        "reason": "Claude decided: L221 is the four corner brackets of a QR scanner viewfinder, not a card accent"
+      }
+    ]
+  }
+}
