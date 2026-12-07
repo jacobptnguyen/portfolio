@@ -8,7 +8,7 @@ export default function NextProject({ eyebrow, text, label, href, image, classNa
     <section aria-label={eyebrow} className={className}>
       <a
         href={href}
-        className="group mx-auto grid max-w-5xl overflow-hidden rounded-[20px] border border-hair bg-surface shadow-[0_24px_48px_-32px_rgba(14,20,25,0.35)] transition-colors duration-200 hover:border-ink/30 md:grid-cols-[1.15fr_1fr]"
+        className="group mx-auto grid max-w-5xl overflow-hidden rounded-[20px] border border-hair bg-surface shadow-[0_24px_48px_-32px_rgba(14,20,25,0.35)] transition-colors duration-200 hover:border-ink/30 md:grid-cols-2"
       >
         <span className="flex flex-col justify-center p-7 sm:p-9 md:order-2">
           <span className="block text-sm font-semibold text-muted">{eyebrow}</span>

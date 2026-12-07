@@ -382,6 +382,15 @@ function Arrow({ step: s, lit, fillFrom, p, still, anchorRef }) {
   const span = Math.abs(b - a) + 1
   // Column centres sit half a column in from each end of the spanned cells.
   const inset = `${100 / (2 * span)}%`
+  // The head stops just short of the lifeline it points at, so its tip never sits on the
+  // dashed line.
+  // The 1px line sits just right of the column centre, hence 4px one way and 5px the other.
+  const gap = b > a ? 4 : 5
+  const tip = `calc(${inset} + ${gap}px)`
+  // The shaft stops at the head's base (the head is 9px long), so it never pokes out
+  // around the point.
+  const base = `calc(${inset} + ${gap + 8}px)`
+  const ends = b > a ? { left: inset, right: base } : { left: base, right: inset }
   const toRight = b > a
   const fill = useTransform(p, [fillFrom.arrive, fillFrom.done], [0, 1])
   const headIn = useTransform(fill, [0.85, 1], [0, 1])
@@ -401,15 +410,15 @@ function Arrow({ step: s, lit, fillFrom, p, still, anchorRef }) {
         {s.text}
       </p>
       <div ref={anchorRef} aria-hidden="true" className="relative mt-2 h-4">
-        <span className="absolute top-1/2 border-t border-dashed border-muted/70" style={{ left: inset, right: inset }} />
+        <span className="absolute top-1/2 border-t border-dashed border-muted/70" style={ends} />
         <motion.span
           className={`absolute top-1/2 -translate-y-1/2 rounded-full ${s.internet ? 'h-[3px] bg-accent' : 'h-[1.5px] bg-ink'}`}
-          style={{ left: inset, right: inset, scaleX: still ? 1 : fill, originX: toRight ? 0 : 1 }}
+          style={{ ...ends, scaleX: still ? 1 : fill, originX: toRight ? 0 : 1 }}
         />
-        <Head toRight={toRight} inset={inset} className={toRight ? 'border-l-muted/70' : 'border-r-muted/70'} />
+        <Head toRight={toRight} inset={tip} className={toRight ? 'border-l-muted/70' : 'border-r-muted/70'} />
         <Head
           toRight={toRight}
-          inset={inset}
+          inset={tip}
           opacity={still ? 1 : headIn}
           className={
             tone === 'accent'

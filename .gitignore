@@ -4,3 +4,4 @@ dist
 .check
 CLAUDE.md
 .env*
+.impeccable
