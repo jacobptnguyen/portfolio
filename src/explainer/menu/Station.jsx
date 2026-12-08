@@ -17,7 +17,10 @@ const IMG = { w: 1200, h: 1600 }
 const QR = { x: 755, y: 750, size: 160 }
 const PHONE_RATIO = 19.5 / 9
 const MAX_PHONE = 300
+// Room under the photo cards for their captions.
+const CAP = 36
 
+const captionClass = 'mt-2.5 text-sm text-body'
 const headingClass = 'text-balance text-[clamp(2rem,5vw,3.25rem)] font-bold leading-[1.05] tracking-[-0.035em] text-ink'
 const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2)
 const clamp01 = (v) => Math.min(Math.max(v, 0), 1)
@@ -34,13 +37,13 @@ function layout(w, h, wide, slotH) {
     const cw = box - 64
     region = cw * 0.6
     cx = (w - box) / 2 + 32 + cw - region / 2
-    avail = h * 0.86
-    top = (h - avail) / 2
+    avail = h * 0.86 - CAP
+    top = (h - avail - CAP) / 2
   } else {
     region = w - 40
     cx = w / 2
     top = 20 + slotH + 24
-    avail = h - top - 20
+    avail = h - top - 20 - CAP
   }
   const cardW = Math.min((region - gap) / 2, avail * 0.75)
   // Centred beside the words on wide screens, right under them on narrow ones.
@@ -120,15 +123,21 @@ function StillStation() {
       <div className="mx-auto grid max-w-5xl items-center gap-10 lg:grid-cols-2">
         <StationText id="station-heading" />
         <div className="grid grid-cols-2 gap-3 sm:gap-5">
-          <img src={station.src} alt={station.alt} width={IMG.w} height={IMG.h} className="aspect-[3/4] w-full rounded-[20px] object-cover" />
-          <img
-            src={station.chairs.src}
-            alt={station.chairs.alt}
-            width="900"
-            height="675"
-            className="aspect-[3/4] w-full rounded-[20px] object-cover"
-            style={{ objectPosition: CHAIRS_FOCUS }}
-          />
+          <figure>
+            <img src={station.src} alt={station.alt} width={IMG.w} height={IMG.h} className="aspect-[3/4] w-full rounded-[20px] object-cover" />
+            <figcaption className={captionClass}>{station.caption}</figcaption>
+          </figure>
+          <figure>
+            <img
+              src={station.chairs.src}
+              alt={station.chairs.alt}
+              width="900"
+              height="675"
+              className="aspect-[3/4] w-full rounded-[20px] object-cover"
+              style={{ objectPosition: CHAIRS_FOCUS }}
+            />
+            <figcaption className={captionClass}>{station.chairs.caption}</figcaption>
+          </figure>
         </div>
       </div>
       <div className="mx-auto mt-24 grid max-w-5xl items-center gap-10 lg:grid-cols-2">
@@ -173,6 +182,8 @@ function MovingStation() {
   const stationOpacity = useTransform(p, [0.05, 0.15], [1, 0])
   // The chairs photo steps aside as the camera starts moving into the station's code.
   const chairsOpacity = useTransform(p, [0.06, 0.14], [1, 0])
+  // Captions leave before the station photo starts to move.
+  const captionOpacity = useTransform(p, [0.03, 0.08], [1, 0])
   const stationY = useTransform(p, [0.05, 0.15], [0, -16])
   const zoom = useTransform([p, geoMV], ([v, g]) => (g ? zoomAt(ease(span(v, 0.08, 0.5)), g) : null))
   const photoX = useTransform(zoom, (z) => z?.x ?? 0)
@@ -196,6 +207,7 @@ function MovingStation() {
   const demoVis = useHiddenWhenFaded(demoOpacity)
   const photoVis = useHiddenWhenFaded(photoOpacity)
   const chairsVis = useHiddenWhenFaded(chairsOpacity)
+  const captionVis = useHiddenWhenFaded(captionOpacity)
 
   const textBox = wide
     ? 'absolute inset-0 mx-auto flex max-w-6xl items-center px-8 [&>*]:w-[36%]'
@@ -241,6 +253,20 @@ function MovingStation() {
               }}
             />
           )}
+
+          {geo &&
+            [
+              [geo.card, station.caption],
+              [geo.chairs, station.chairs.caption],
+            ].map(([c, text]) => (
+              <motion.p
+                key={text}
+                className={`absolute ${captionClass}`}
+                style={{ left: c.x, top: c.y + c.w / 0.75, width: c.w, opacity: captionOpacity, visibility: captionVis }}
+              >
+                {text}
+              </motion.p>
+            ))}
 
           {/* A camera's found-it frame around the code. */}
           {geo && (
