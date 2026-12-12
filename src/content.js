@@ -94,7 +94,7 @@ export const experience = [
     company: 'Hartnell College',
     logo: '/images/logos/hartnell.png',
     location: 'Salinas, CA',
-    dates: 'Aug 2026 – Present',
+    dates: 'Aug – Dec 2026',
     bullets: [
       'Resolved **50+** IT support requests from students and staff by phone and live chat, including password resets, MFA setup and troubleshooting, account lockouts, and campus badge access',
       'Triaged incoming requests in real time, resolving routine issues directly and escalating the rest with the diagnostic context needed for a coworker to continue without starting over',
