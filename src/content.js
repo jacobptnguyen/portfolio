@@ -94,7 +94,7 @@ export const experience = [
     company: 'Hartnell College',
     logo: '/images/logos/hartnell.png',
     location: 'Salinas, CA',
-    dates: 'Aug – Dec 2026',
+    dates: 'Aug 2026 – Dec 2026',
     bullets: [
       'Resolved **50+** IT support requests from students and staff by phone and live chat, including password resets, MFA setup and troubleshooting, account lockouts, and campus badge access',
       'Triaged incoming requests in real time, resolving routine issues directly and escalating the rest with the diagnostic context needed for a coworker to continue without starting over',
@@ -105,7 +105,7 @@ export const experience = [
     company: 'PRISM ML Lab, UC Davis',
     logo: '/images/logos/ucdavis.png',
     location: 'Davis, CA (Remote)',
-    dates: 'Oct – Dec 2025',
+    dates: 'Oct 2025 – Dec 2025',
     bullets: [
       'Designed **4** LLM evaluation tasks that Gemini 2.5 failed, each with a Python verification script, a computed ground truth, and an analysis of the error, catching invented data rows, malformed fields, and correct code paired with wrong reported output',
       'Wrote **7** test questions to evaluate a RAG marketing agent on Mistral-7B and Gemini 2.0 Flash, covering competitor analysis, market trends, and target audiences across three startup scenarios',
@@ -116,7 +116,7 @@ export const experience = [
     company: 'Monterey Peninsula College',
     logo: '/images/logos/mpc.png',
     location: 'Monterey, CA',
-    dates: 'Jun – Jul 2024',
+    dates: 'Jun 2024 – Jul 2024',
     bullets: [
       'Built a data visualization tool in Component Pascal (BlackBox Framework) parsing arbitrary CSVs into a linked-list structure, dynamically rendering histograms',
       'Designed a binning algorithm for multi-histogram rendering, mentored by an industry mentor at Applied Solar Energy',
