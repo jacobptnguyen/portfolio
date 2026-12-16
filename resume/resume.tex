@@ -66,72 +66,87 @@
     \resumeSubheading
       {University of California, Davis}{Davis, CA}
       {B.S. Computer Science, Minor in Statistics $|$ GPA: 3.59/4.0}{Graduated Jun 2026}
+      \resumeItemListStart
+        \resumeItem{\textbf{Coursework}: Machine Learning, Artificial Intelligence, Database Systems, Data Structures, Algorithms, Operating Systems}
+      \resumeItemListEnd
   \resumeSubHeadingListEnd
 %----------EXPERIENCE----------
 \section{Experience}
   \resumeSubHeadingListStart
     \resumeSubheading
-      {Software Engineer Intern}{Oct 2026 -- Present}
-      {Aprentech}{Greenfield, CA (Remote)}
+      {Aprentech}{Oct 2026 -- Present}
+      {Software Engineer Intern}{Greenfield, CA (Remote)}
       \resumeItemListStart
-        \resumeItem{Redesigned the account onboarding flow, cutting the verification steps before first use of the core service from \textbf{4} to \textbf{2} and replacing access checks duplicated across web and mobile API endpoints with one shared server-side helper that still works with older app builds}
-        \resumeItem{Restructured the backend by splitting monolithic route and service files into focused modules with no change in behavior, enforcing account-status checks across web and mobile APIs, and moving legacy URLs to clean routes with method-preserving redirects}
-        \resumeItem{Rebuilt the frontend on a shared design system with reusable components, bilingual English/Spanish support, and accessibility features, and cut site image weight \textbf{88\%} to speed up page loads}
+        \resumeItem{Protected revenue by checking cards before every call and booking, and blocking new ones while a bill is unpaid.}
+        \resumeItem{Prevented double bookings by blocking overlapping and duplicate requests, and only offering times \textbf{1+} hour ahead.}
+        \resumeItem{Cut verification steps \textbf{50\%} between sign-up and first use of the core service with a redesigned onboarding flow.}
+        \resumeItem{Built account deletion with a \textbf{30-day} grace period, reminder emails, and recovery by signing back in.}
+        \resumeItem{Reduced site image weight \textbf{88\%}, speeding up page loads for visitors.}
+        \resumeItem{Rebuilt the site for both English and Spanish speakers on \textbf{1} shared design system with accessibility features.}
       \resumeItemListEnd
     \resumeSubheading
-      {Full Stack Engineer Intern}{Oct 2026 -- Present}
-      {VettyFilms}{Monterey, CA (Remote)}
+      {Think Round}{Aug 2026 -- Present}
+      {Gen AI + Full Stack Intern}{San Francisco, CA (Remote)}
       \resumeItemListStart
-        \resumeItem{Develop and maintain full-stack features for an open-beta platform connecting filmmakers with freelance creative professionals}
-        \resumeItem{Redesigned the platform's user interface to a new design system, delivering a consistent experience across the entire site}
-        \resumeItem{Strengthened the reliability and security of payment, hiring, and account workflows by identifying issues through independent code audits and resolving them with tested fixes}
+        \resumeItem{Led \textbf{4} engineers as full stack co-lead, running cross-functional meetings of up to \textbf{10} teammates.}
+        \resumeItem{Turned a \textbf{25}-finding code review into \textbf{4} parallel workstreams, grouping work by shared files to avoid conflicts.}
+        \resumeItem{Stopped broken search links and a cut-off navigation bar from reaching users by reviewing teammates' code.}
+        \resumeItem{Cut publish-to-live time from a full redeploy to \textbf{30 seconds} on a key page with Next.js ISR and Sanity CMS.}
+        \resumeItem{Grew AI guardrail tests \textbf{293\%} (\textbf{14} to \textbf{55}) to catch harmful requests, prompt injection, and malformed responses.}
+        \resumeItem{Shielded \textbf{3} public form APIs from spam and abuse with IP-based rate limiting in Next.js and TypeScript.}
       \resumeItemListEnd
     \resumeSubheading
-      {Gen AI + Full Stack Intern}{Aug 2026 -- Present}
-      {Think Round}{San Francisco, CA (Remote)}
+      {VettyFilms}{Oct 2026 -- Present}
+      {Full Stack Engineer Intern}{Monterey, CA (Remote)}
       \resumeItemListStart
-        \resumeItem{Reviewed and merged \textbf{3} teammates' PRs as full stack co-lead, triaging a \textbf{25}-finding production code review into per-person sub-issues grouped by shared files to avoid merge conflicts}
-        \resumeItem{Nearly quadrupled the AI agent platform's guardrail tests from \textbf{14} to \textbf{55} by adding \textbf{Pydantic} schema validation that swaps malformed LLM responses for a safe fallback, a \textbf{19}-case regression set, and a first LLM-judge baseline for two chatbots}
-        \resumeItem{Cut \textbf{Sanity} publish-to-live time to about \textbf{30 seconds} (from a full redeploy) with ISR revalidation, and rebuilt the Paradise Project page on the production \textbf{Next.js}/\textbf{TypeScript} site to match its Figma design, adding a list/grid view toggle}
+        \resumeItem{Expanded a film hiring platform from \textbf{1} state to all \textbf{50} by adding \textbf{22,000+} cities and towns to its location search.}
+        \resumeItem{Redesigned \textbf{35+} pages to share a consistent look and feel for filmmakers and freelancers across the platform.}
+        \resumeItem{Protected user payments, hiring, and accounts by auditing \textbf{3} core workflows and resolving issues with tested fixes.}
       \resumeItemListEnd
     \resumeSubheading
-      {Open Source Contributor}{Aug 2026 -- Oct 2026}
-      {freeCodeCamp}{Remote}
+      {freeCodeCamp}{Aug 2026 -- Oct 2026}
+      {Open Source Contributor}{Remote}
       \resumeItemListStart
-        \resumeItem{Fixed \textbf{4} freeCodeCamp workshops and labs (\textbf{JavaScript}/\textbf{TypeScript}) by replacing brittle regex test assertions with behavior- and AST-based checks, so arrow functions and alternate styles pass without weakening test rigor}
+        \resumeItem{Stopped \textbf{4} coding exercises from rejecting correct answers by replacing brittle regex tests with behavior and AST checks.}
+        \resumeItem{Corrected inaccurate graph, tree, and priority queue definitions in a data structures review for learners.}
       \resumeItemListEnd
   \resumeSubHeadingListEnd
 %----------PROJECTS----------
 \section{Projects}
     \resumeSubHeadingListStart
       \resumeProjectHeading
-          {\textbf{Salon Calendar} $|$ React, Vite, Tailwind CSS, Supabase, PostgreSQL $|$ \href{https://saloncalendar.vercel.app/}{Live Demo}}{}
-          \resumeItemListStart
-            \resumeItem{Captured \textbf{300+} real appointments on one shared calendar that replaced a salon's stack of per-employee paper books, which gave no single view of the day and sat one coffee spill away from lost bookings. Syncs across every device instantly via \textbf{Supabase} Realtime}
-            \resumeItem{Engineered a time parser across \textbf{36} asserted cases, letting staff type appointments as written on paper (``230 Full set'', ``2;30''), storing plain date and time columns so UTC conversion never shifts a booking a day}
-          \resumeItemListEnd
+          {\textbf{Salon Calendar} $|$ \textit{React, Vite, Tailwind CSS, Supabase, PostgreSQL} $|$ \href{https://saloncalendar.vercel.app/}{Live Demo}}{}
+      \resumeItemListStart
+        \resumeItem{Captured \textbf{300+} real appointments, replacing a salon's per-employee paper books with one shared calendar.}
+        \resumeItem{Gave staff a single live view of the day by syncing bookings across every device with Supabase Realtime.}
+        \resumeItem{Let staff type bookings exactly as they write on paper (``230 Full set'') with a parser covering \textbf{36} test cases.}
+        \resumeItem{Prevented wrong-day bookings from UTC conversion by storing plain date and time columns instead of timestamps.}
+      \resumeItemListEnd
       \resumeProjectHeading
-          {\textbf{AutoFit} $|$ Next.js, TypeScript, Flask, Python, scikit-learn, Claude API $|$ \href{https://auto-fit-pi.vercel.app}{Live Demo}}{}
-          \resumeItemListStart
-            \resumeItem{Built an end-to-end AutoML tool that turns a raw CSV upload into a fitted model, using \textbf{Claude} to pick the target variable, predictor columns, model type, and evaluation metrics so no ML expertise is required from the user}
-            \resumeItem{Added a 1-5 data-quality score assessing completeness and authenticity, manual override of any AI decision with instant client-side re-fitting, and production safeguards (4MB upload limit, 50K row cap, rate limiting, zero data persistence)}
-          \resumeItemListEnd
+          {\textbf{Salon Menu} $|$ \textit{React, Vite, Tailwind CSS, JavaScript} $|$ \href{https://salon-menu-jade.vercel.app/}{Live Demo}}{}
+      \resumeItemListStart
+        \resumeItem{Reached \textbf{450+} unique visitors and ended the wait for a salon's shared swatch binders with a QR-code menu.}
+        \resumeItem{Cut navigation \textbf{75\%} (from \textbf{4} steps to \textbf{1}) by redesigning the menu after customers found it confusing.}
+        \resumeItem{Put \textbf{30+} polish collections on every customer's phone, with photos they can zoom, pan, and rotate.}
+      \resumeItemListEnd
       \resumeProjectHeading
-          {\textbf{Salon Menu} $|$ React, Vite, Tailwind CSS, JavaScript $|$ \href{https://salon-menu-jade.vercel.app/}{Live Demo}}{}
-          \resumeItemListStart
-            \resumeItem{Reached \textbf{450+} unique visitors with a QR-code menu that replaced a salon's shared swatch binders and racks, where one customer browsing left everyone else waiting. Built the gallery as \textbf{30+} independently pinch-zoomable, pannable, and rotatable cards}
-            \resumeItem{Resolved a scroll-vs-zoom gesture conflict by gating pan activation on zoom state, and built a swatch-color fallback for missing photos, keeping the static bundle backend-free and accessible (semantic buttons, reduced-motion support)}
-          \resumeItemListEnd
+          {\textbf{Root Cause} $|$ \textit{ESP32, Arduino, JavaScript, Google Apps Script, Claude API} $|$ \href{https://script.google.com/macros/s/AKfycbx87wgBGKjBVAz4Uc2H4hLzqI2A1MCnMBKmojhJhEQtthP3l5ge9Ou7GQwwO7SQyPo8/exec}{Live Dashboard}}{}
+      \resumeItemListStart
+        \resumeItem{Built \textbf{3} AI agents that weigh soil, temperature, and forecast data to email care advice for a live radish crop.}
+        \resumeItem{Captured \textbf{2,500+} soil, light, and temperature readings from an outdoor sensor rig built and wired by hand.}
+        \resumeItem{Cut AI calls \textbf{80\%} by checking readings in code first and waking the agents only when one is out of range.}
+        \resumeItem{Guarded against hallucinated advice by checking every number the agents cite against live readings before acting.}
+      \resumeItemListEnd
     \resumeSubHeadingListEnd
 %----------TECHNICAL SKILLS----------
 \section{Technical Skills}
  \begin{itemize}[leftmargin=0.15in, label={}]
     \normalsize{\item{
-     \textbf{Languages}: JavaScript, TypeScript, Python \\
-     \textbf{Frameworks \& Libraries}: React, Next.js, Tailwind CSS, Vite, Flask \\
-     \textbf{Databases}: PostgreSQL, Supabase \\
-     \textbf{AI/ML \& APIs}: Claude API, scikit-learn \\
-     \textbf{Tools \& Platforms}: Sanity CMS
+     \textbf{Languages}: JavaScript, TypeScript, Python, HTML/CSS \\
+     \textbf{Frameworks \& Libraries}: React, Next.js, Node.js, Express, Flask, Tailwind CSS, Vite, Pydantic, scikit-learn, pandas \\
+     \textbf{Databases}: PostgreSQL, Supabase, MongoDB \\
+     \textbf{AI \& Tools}: Claude API, RAG, RESTful APIs, Sanity CMS, Git, GitHub, Vercel \\
+     \textbf{Certifications}: CompTIA Security+, Network+, A+
     }}
  \end{itemize}
 \end{document}

@@ -13,7 +13,7 @@ export const hero = {
   lead: 'I build for real people with ',
   highlight: 'real problems',
   tail: '.',
-  sub: 'And I can explain every decision behind it. UC Davis CS grad, interning at Aprentech, VettyFilms, and Think Round.',
+  sub: 'And I can explain every decision behind it. UC Davis CS grad, interning at Aprentech, Think Round, and VettyFilms.',
 }
 
 export const education = {
@@ -41,21 +41,12 @@ export const experience = [
     location: 'Greenfield, CA (Remote)',
     dates: 'Oct 2026 – Present',
     bullets: [
-      'Redesigned the account onboarding flow, cutting the verification steps before first use of the core service from **4 to 2** and replacing access checks duplicated across web and mobile API endpoints with one shared server-side helper that still works with older app builds',
-      'Restructured the backend by splitting monolithic route and service files into focused modules with no change in behavior, enforcing account-status checks across web and mobile APIs, and moving legacy URLs to clean routes with method-preserving redirects',
-      'Rebuilt the frontend on a shared design system with reusable components, bilingual English/Spanish support, and accessibility features, and cut site image weight **88%** to speed up page loads',
-    ],
-  },
-  {
-    role: 'Full Stack Engineer Intern',
-    company: 'VettyFilms',
-    logo: '/images/logos/vettyfilms.png',
-    location: 'Monterey, CA (Remote)',
-    dates: 'Oct 2026 – Present',
-    bullets: [
-      'Develop and maintain full-stack features for an open-beta platform connecting filmmakers with freelance creative professionals',
-      "Redesigned the platform's user interface to a new design system, delivering a consistent experience across the entire site",
-      'Strengthened the reliability and security of payment, hiring, and account workflows by identifying issues through independent code audits and resolving them with tested fixes',
+      'Protected revenue by checking cards before every call and booking, and blocking new ones while a bill is unpaid',
+      'Prevented double bookings by blocking overlapping and duplicate requests, and only offering times **1+** hour ahead',
+      'Cut verification steps **50%** between sign-up and first use of the core service with a redesigned onboarding flow',
+      'Built account deletion with a **30-day** grace period, reminder emails, and recovery by signing back in',
+      'Reduced site image weight **88%**, speeding up page loads for visitors',
+      'Rebuilt the site for both English and Spanish speakers on **1** shared design system with accessibility features',
     ],
   },
   {
@@ -65,14 +56,29 @@ export const experience = [
     location: 'San Francisco, CA (Remote)',
     dates: 'Aug 2026 – Present',
     bullets: [
-      "Reviewed and merged **3** teammates' PRs as full stack co-lead, triaging a **25-finding** production code review into per-person sub-issues grouped by shared files to avoid merge conflicts",
-      'Hardened public form APIs with IP-based rate limiting and correct HTTP error semantics (400/404/429), and patched critical Next.js CVEs',
-      "Nearly quadrupled the AI agent platform's guardrail tests from **14 to 55** by adding Pydantic schema validation that swaps malformed LLM responses for a safe fallback, **15** end-to-end misuse tests for harmful requests and prompt injection, a **19-case** regression set, and a first LLM-judge baseline for two chatbots",
+      'Led **4** engineers as full stack co-lead, running cross-functional meetings of up to **10** teammates',
+      'Turned a **25**-finding code review into **4** parallel workstreams, grouping work by shared files to avoid conflicts',
+      "Stopped broken search links and a cut-off navigation bar from reaching users by reviewing teammates' code",
+      'Cut publish-to-live time from a full redeploy to **30 seconds** on a key page with Next.js ISR and Sanity CMS',
+      'Grew AI guardrail tests **293%** (**14** to **55**) to catch harmful requests, prompt injection, and malformed responses',
+      'Shielded **3** public form APIs from spam and abuse with IP-based rate limiting in Next.js and TypeScript',
     ],
     link: {
-      label: '8 merged PRs on GitHub',
+      label: '9 merged PRs on GitHub',
       href: 'https://github.com/search?q=org%3AThink-Round-Inc+author%3Ajacobptnguyen+is%3Apr+is%3Amerged&type=pullrequests',
     },
+  },
+  {
+    role: 'Full Stack Engineer Intern',
+    company: 'VettyFilms',
+    logo: '/images/logos/vettyfilms.png',
+    location: 'Monterey, CA (Remote)',
+    dates: 'Oct 2026 – Present',
+    bullets: [
+      'Expanded a film hiring platform from **1** state to all **50** by adding **22,000+** cities and towns to its location search',
+      'Redesigned **35+** pages to share a consistent look and feel for filmmakers and freelancers across the platform',
+      'Protected user payments, hiring, and accounts by auditing **3** core workflows and resolving issues with tested fixes',
+    ],
   },
   {
     role: 'Open Source Contributor',
@@ -81,8 +87,8 @@ export const experience = [
     location: 'Remote',
     dates: 'Aug 2026 – Oct 2026',
     bullets: [
-      'Fixed **4** freeCodeCamp curriculum workshops and labs (JavaScript and TypeScript) by replacing brittle regex/string-matching test assertions with behavior- and AST-based checks, so arrow functions and alternate styles pass without weakening test rigor',
-      "Corrected inaccurate DAG, disconnected-graph, binary-search-tree, and priority-queue definitions in freeCodeCamp's Graphs and Trees review, and added missing coverage of BFS/DFS mechanics, adjacency list vs. matrix complexity, shortest paths, tries, and array-backed heaps",
+      'Stopped **4** coding exercises from rejecting correct answers by replacing brittle regex tests with behavior and AST checks',
+      'Corrected inaccurate graph, tree, and priority queue definitions in a data structures review for learners',
     ],
     link: {
       label: '6 merged PRs on GitHub',
