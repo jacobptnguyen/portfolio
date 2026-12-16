@@ -279,7 +279,7 @@ export const agentsTitle = 'AI agents and hardware'
 export const rootCause = {
   name: 'Root Cause',
   status: 'In progress',
-  stack: ['ESP32', 'Arduino', 'JavaScript', 'Google Apps Script', 'Claude API'],
+  stack: ['C++', 'JavaScript', 'ESP32', 'Arduino', 'Google Apps Script', 'Claude API'],
   bullets: [
     'Built **3** AI agents that weigh soil, temperature, and forecast data to email care advice for a live radish crop',
     'Captured **2,500+** soil, light, and temperature readings from an outdoor sensor rig built and wired by hand',
@@ -296,7 +296,7 @@ export const rootCause = {
 }
 
 export const skills = [
-  { group: 'Languages', items: ['JavaScript', 'TypeScript', 'Python', 'HTML/CSS'] },
+  { group: 'Languages', items: ['JavaScript', 'TypeScript', 'Python', 'SQL', 'C++', 'HTML/CSS'] },
   { group: 'Frontend', items: ['React', 'React Router', 'Next.js', 'Tailwind CSS', 'Vite'] },
   { group: 'Backend', items: ['Node.js', 'Express', 'RESTful APIs', 'Flask'] },
   { group: 'Databases', items: ['PostgreSQL', 'Supabase', 'MongoDB'] },
