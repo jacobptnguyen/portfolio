@@ -1,9 +1,12 @@
 import {
+  siArduino,
   siClaude,
+  siEspressif,
   siExpress,
   siFlask,
   siGit,
   siGithub,
+  siGoogleappsscript,
   siHtml5,
   siJavascript,
   siMongodb,
@@ -52,6 +55,9 @@ const logos = {
   Git: siGit,
   GitHub: siGithub,
   Vercel: siVercel,
+  'Google Apps Script': siGoogleappsscript,
+  Arduino: siArduino,
+  ESP32: siEspressif,
   'Sanity CMS': siSanity,
 }
 

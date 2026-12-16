@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react'
 import { motion, useMotionValueEvent, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion'
 import { ArrowRight, ArrowUpRight, GithubLogo } from '@phosphor-icons/react'
-import { deckTitle, projects, salon } from '../content'
+import { agentsTitle, deckTitle, projects, rootCause, salon } from '../content'
 import MorphCard from './MorphCard'
 import { Reveal, useMedia } from './motion'
 import { Bullets, Section, Tag, buttonPrimary, buttonSecondary } from './ui'
@@ -40,7 +40,7 @@ function Links({ p }) {
       )}
       {p.demo && (
         <a href={p.demo} className={buttonSecondary}>
-          Live demo
+          {p.demoLabel ?? 'Live demo'}
           <ArrowUpRight aria-hidden="true" weight="bold" className="size-4" />
         </a>
       )}
@@ -54,7 +54,10 @@ function Links({ p }) {
 function Text({ p }) {
   return (
     <>
-      <h3 className="text-3xl font-semibold tracking-tight text-ink">{p.name}</h3>
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+        <h3 className="text-3xl font-semibold tracking-tight text-ink">{p.name}</h3>
+        {p.status && <Tag>{p.status}</Tag>}
+      </div>
       <Bullets items={p.bullets} className="mt-5" />
       <Links p={p} />
     </>
@@ -173,6 +176,29 @@ function SalonPair() {
   )
 }
 
+function RootCause() {
+  return (
+    <Reveal className="my-14 md:my-20">
+      <h3 className={groupTitle}>{agentsTitle}</h3>
+      <div className="mt-5 grid items-center gap-8 lg:grid-cols-[1.15fr_1fr] lg:gap-12 xl:gap-16">
+        <div>
+          <Shot p={rootCause} />
+          <ul aria-label={`${rootCause.name} tech stack`} className="mt-5 flex flex-wrap gap-2">
+            {rootCause.stack.map((t) => (
+              <li key={t}>
+                <Tag>{t}</Tag>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <Text p={rootCause} />
+        </div>
+      </div>
+    </Reveal>
+  )
+}
+
 export default function Projects() {
   const reduce = useReducedMotion()
   // The pinned deck needs the screenshot and the text side by side on one screen.
@@ -181,6 +207,7 @@ export default function Projects() {
   return (
     <Section id="projects" title="Projects">
       <SalonPair />
+      <RootCause />
       {roomy && !reduce ? (
         <Deck />
       ) : (

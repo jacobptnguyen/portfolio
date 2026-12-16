@@ -274,13 +274,34 @@ export const projects = [
   },
 ]
 
+export const agentsTitle = 'AI agents and hardware'
+
+export const rootCause = {
+  name: 'Root Cause',
+  status: 'In progress',
+  stack: ['ESP32', 'Arduino', 'JavaScript', 'Google Apps Script', 'Claude API'],
+  bullets: [
+    'Built **3** AI agents that weigh soil, temperature, and forecast data to email care advice for a live radish crop',
+    'Captured **2,500+** soil, light, and temperature readings from an outdoor sensor rig built and wired by hand',
+    'Cut AI calls **80%** by checking readings in code first and waking the agents only when one is out of range',
+    'Guarded against hallucinated advice by checking every number the agents cite against live readings before acting',
+  ],
+  image: {
+    src: '/images/root-cause.jpg',
+    alt: 'Two planters from above with small radish sprouts, and the clear sensor box wired into the planter on the right',
+  },
+  demo: 'https://script.google.com/macros/s/AKfycbx87wgBGKjBVAz4Uc2H4hLzqI2A1MCnMBKmojhJhEQtthP3l5ge9Ou7GQwwO7SQyPo8/exec',
+  demoLabel: 'Live dashboard',
+  github: 'https://github.com/jacobptnguyen/root-cause',
+}
+
 export const skills = [
   { group: 'Languages', items: ['JavaScript', 'TypeScript', 'Python', 'HTML/CSS'] },
   { group: 'Frontend', items: ['React', 'React Router', 'Next.js', 'Tailwind CSS', 'Vite'] },
   { group: 'Backend', items: ['Node.js', 'Express', 'RESTful APIs', 'Flask'] },
   { group: 'Databases', items: ['PostgreSQL', 'Supabase', 'MongoDB'] },
   { group: 'AI/ML & APIs', items: ['Claude API', 'RAG', 'Ollama', 'scikit-learn', 'pandas', 'NumPy'] },
-  { group: 'Tools & Platforms', items: ['Git', 'GitHub', 'Vercel'] },
+  { group: 'Tools & Platforms', items: ['Git', 'GitHub', 'Vercel', 'Google Apps Script', 'Arduino', 'ESP32'] },
 ]
 
 export const certifications = [
