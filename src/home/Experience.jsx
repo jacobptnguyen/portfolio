@@ -30,9 +30,9 @@ const roleCard = (job) => (
       <img src={job.logo} alt="" width="320" height="320" className="size-12 shrink-0 rounded-xl border border-hair bg-white md:size-14" />
       <div className="min-w-0">
         <h3 className="text-xl font-semibold tracking-tight text-ink md:text-2xl">{job.role}</h3>
-        <p className="mt-1 font-medium text-body">{job.company}</p>
-        <p className="mt-3 text-sm text-muted">{job.dates}</p>
-        <p className="text-sm text-muted">{job.location}</p>
+        <p data-single-line className="mt-1 text-sm font-medium tracking-tight text-body min-[390px]:text-base min-[390px]:tracking-normal lg:text-sm xl:text-base">{job.company}</p>
+        <p data-single-line className="mt-3 text-sm text-muted">{job.dates}</p>
+        <p data-single-line className="text-sm text-muted">{job.location}</p>
       </div>
     </div>
   </div>

@@ -36,7 +36,7 @@ export const education = {
 export const experience = [
   {
     role: 'Software Engineer Intern',
-    company: 'Aprentech',
+    company: 'Aprentech (Part-time)',
     logo: '/images/logos/aprentech.png',
     location: 'Greenfield, CA (Remote)',
     dates: 'Oct 2026 – Present',
@@ -51,7 +51,7 @@ export const experience = [
   },
   {
     role: 'Gen AI + Full Stack Intern',
-    company: 'Think Round',
+    company: 'Think Round (Part-time)',
     logo: '/images/logos/thinkround.png',
     location: 'San Francisco, CA (Remote)',
     dates: 'Aug 2026 – Present',
@@ -70,7 +70,7 @@ export const experience = [
   },
   {
     role: 'Full Stack Engineer Intern',
-    company: 'VettyFilms',
+    company: 'VettyFilms (Part-time)',
     logo: '/images/logos/vettyfilms.png',
     location: 'Monterey, CA (Remote)',
     dates: 'Oct 2026 – Present',
@@ -97,7 +97,7 @@ export const experience = [
   },
   {
     role: 'IT Intern',
-    company: 'Hartnell College',
+    company: 'Hartnell College (Part-time)',
     logo: '/images/logos/hartnell.png',
     location: 'Salinas, CA',
     dates: 'Aug 2026 – Dec 2026',

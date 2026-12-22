@@ -133,6 +133,19 @@ for (const [pageName, path] of Object.entries(pages)) {
   }
 }
 
+for (const width of [360, 390, 1024, 1440]) {
+  const page = await browser.newPage({ viewport: { width, height: 900 }, reducedMotion: 'reduce' })
+  await page.goto(origin, { waitUntil: 'networkidle' })
+  const { total, wrapped } = await page.evaluate(() => {
+    const lines = [...document.querySelectorAll('[data-single-line]')]
+    const wraps = (el) => el.offsetHeight > parseFloat(getComputedStyle(el).lineHeight) * 1.5
+    return { total: lines.length, wrapped: lines.filter(wraps).map((el) => el.textContent) }
+  })
+  if (!total) problems.push(`[home-${width}] Don't remove data-single-line from the role cards. Put it back on the company, date, and location lines instead.`)
+  for (const text of wrapped) problems.push(`[home-${width}] Don't let "${text}" wrap onto a second line. Shorten it or move part of it to its own line instead.`)
+  await page.close()
+}
+
 await browser.close()
 server.httpServer.close()
 
