@@ -13,7 +13,7 @@ export const hero = {
   lead: 'I build for real people with ',
   highlight: 'real problems',
   tail: '.',
-  sub: 'And I can explain every decision behind it. UC Davis CS grad, interning at Aprentech, Think Round, and VettyFilms.',
+  sub: 'And I can explain every decision behind it. UC Davis CS grad.',
 }
 
 export const education = {
