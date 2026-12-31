@@ -20,6 +20,18 @@ export function Tag({ children, className = '' }) {
   )
 }
 
+export function TechStack({ name, items, className = '' }) {
+  return (
+    <ul aria-label={`${name} tech stack`} className={`-mb-2 [text-wrap:balance] ${className}`}>
+      {items.map((t) => (
+        <li key={t} className="mb-2 mr-2 inline-block">
+          <Tag>{t}</Tag>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
 export function Section({ id, title, children, className = '' }) {
   return (
     <section id={id} aria-labelledby={`${id}-title`} className={`mx-auto max-w-6xl px-4 py-16 sm:px-6 md:py-20 ${className}`}>

@@ -55,6 +55,7 @@ export const experience = [
     logo: '/images/logos/thinkround.png',
     location: 'San Francisco, CA (Remote)',
     dates: 'Aug 2026 – Present',
+    stack: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Sanity CMS', 'Vitest', 'Python', 'Pydantic', 'pytest'],
     bullets: [
       'Led **4** engineers as full stack co-lead, running cross-functional meetings of up to **10** teammates',
       'Turned a **25**-finding code review into **4** parallel workstreams, grouping work by shared files to avoid conflicts',
@@ -86,6 +87,7 @@ export const experience = [
     logo: '/images/logos/freecodecamp.svg',
     location: 'Remote',
     dates: 'Aug 2026 – Oct 2026',
+    stack: ['JavaScript', 'TypeScript', 'Chai'],
     bullets: [
       'Stopped **4** coding exercises from rejecting correct answers by replacing brittle regex tests with behavior and AST checks',
       'Corrected inaccurate graph, tree, and priority queue definitions in a data structures review for learners',
@@ -135,7 +137,7 @@ export const experience = [
   },
 ]
 
-// The two salon projects sit side by side above the deck, in the order they were built.
+// The two salon projects sit side by side, in the order they were built.
 export const salon = {
   title: "Two tools for my family's nail salon",
   cards: [
@@ -182,98 +184,6 @@ export const salon = {
   ],
 }
 
-// The deck below the salon pair, under its own heading.
-export const deckTitle = 'AI, ML, and full stack'
-
-// Ordered like the resume. `decisions` restate choices already named in the bullets.
-export const projects = [
-  {
-    id: 'autofit',
-    name: 'AutoFit',
-    category: 'AI & Machine Learning',
-    stack: ['Next.js', 'TypeScript', 'Flask', 'Python', 'scikit-learn', 'Claude API'],
-    bullets: [
-      'Built an end-to-end AutoML pipeline on Next.js, Flask, and scikit-learn where Claude selects the target variable, predictor columns, model type, and evaluation metrics from a raw CSV upload',
-      'Added a **1-5** data-quality score assessing completeness and authenticity rather than just predictions, manual override of any AI decision with instant client-side re-fitting, and production safeguards (**4MB** upload limit, **50K** row cap, rate limiting, zero data persistence)',
-    ],
-    decisions: [
-      'Claude picks the target, predictors, model, and metrics, so no ML expertise is needed',
-      'Every AI choice can be overridden, with instant re-fitting in the browser',
-      'Upload and row caps, rate limiting, and no stored data',
-    ],
-    image: {
-      src: '/images/autofit.png',
-      alt: 'AutoFit data-quality score and gradient boosting model results, showing predicted vs. actual price and feature importance',
-    },
-    demo: 'https://auto-fit-pi.vercel.app',
-    github: 'https://github.com/jacobptnguyen/AutoFit',
-  },
-  {
-    id: 'delay-classifier',
-    name: 'Delay Classifier',
-    category: 'AI & Machine Learning',
-    stack: ['Python', 'scikit-learn', 'pandas', 'NumPy', 'Streamlit', 'Jupyter'],
-    bullets: [
-      'Reached **0.72** ROC-AUC and **67%** accuracy against a **55.5%** always-on-time baseline, choosing a Random Forest over Logistic Regression and HistGradientBoosting on a held-out **20%** of US flights (airline, airports, departure hour, length)',
-      'Deployed a live Streamlit app with a custom HTML and CSS departures-board design and a split-flap animation',
-    ],
-    decisions: [
-      'Measured against an always-on-time baseline, not just raw accuracy',
-      'A Random Forest, chosen over Logistic Regression and HistGradientBoosting on held-out flights',
-      'A custom departures-board design on top of Streamlit',
-    ],
-    image: {
-      src: '/images/delay-classifier.png',
-      fit: 'contain',
-      alt: 'Delay Classifier app showing a 43% chance of delay for a 9E flight from ATL to LAX, labeled likely on time',
-    },
-    demo: 'https://delay-classifier.streamlit.app/',
-    github: 'https://github.com/jacobptnguyen/delay-classifier',
-  },
-  {
-    id: 'macro-chatbot',
-    name: 'macro-chatbot',
-    category: 'AI & Machine Learning',
-    stack: ['Python', 'Flask', 'Claude API', 'Ollama', 'USDA FoodData Central'],
-    bullets: [
-      'Built a chatbot that builds a recipe ingredient-by-ingredient and returns exact macros via a RAG pipeline over USDA FoodData Central, with recipe generation on Claude and automatic failover to a local Ollama model',
-      "Covered ingredients USDA can't match with an LLM-estimated macro breakdown, rejected inputs that aren't real ingredients, and shared one conversation engine between a Flask web UI and a CLI",
-    ],
-    decisions: [
-      'Exact macros from USDA data, with an estimate only when USDA has no match',
-      'Automatic failover from Claude to a local Ollama model',
-      'One conversation engine shared by the web UI and the CLI',
-    ],
-    image: {
-      src: '/images/macro-chatbot.png',
-      alt: 'macro-chatbot showing a finished chicken and rice recipe followed by a macro summary of 525 kcal, 66 g protein, 42 g carbs, and 7.7 g fat',
-    },
-    github: 'https://github.com/jacobptnguyen/macro-chatbot',
-  },
-  {
-    id: 'rate-my-stuff',
-    name: 'Rate My Stuff',
-    category: 'Web Apps',
-    stack: ['React', 'TypeScript', 'React Router', 'Vite', 'Node.js', 'Express', 'MongoDB', 'Mongoose', 'Render'],
-    bullets: [
-      'Built a full-stack MERN app with a RESTful API in Node.js/Express covering full CRUD over items, ratings, comments, and images, persisted in MongoDB through Mongoose',
-      "Shipped a React/TypeScript frontend with React Router and Vite, including a validated form with live preview, a seed script that loads CC0 data from The Met's Open Access collection, and a system-aware theme that loads without a flash, deployed on Render",
-    ],
-    decisions: [
-      'A RESTful Express API with full CRUD, stored in MongoDB through Mongoose',
-      "A seed script that loads CC0 data from The Met's Open Access collection",
-      'A system-aware theme that loads without a flash',
-    ],
-    image: {
-      src: '/images/rate-my-stuff.png',
-      fit: 'contain',
-      alt: 'Rate My Stuff collection view showing a teapot rated 9/10 and a pocket watch rated 10/10 as cards',
-    },
-    demo: 'https://rate-my-stuff.onrender.com/',
-    github: 'https://github.com/jacobptnguyen/rate-my-stuff',
-  },
-]
-
 export const agentsTitle = 'AI agents and hardware'
 
 export const rootCause = {
@@ -297,10 +207,9 @@ export const rootCause = {
 
 export const skills = [
   { group: 'Languages', items: ['JavaScript', 'TypeScript', 'Python', 'SQL', 'C++', 'HTML/CSS'] },
-  { group: 'Frontend', items: ['React', 'React Router', 'Next.js', 'Tailwind CSS', 'Vite'] },
-  { group: 'Backend', items: ['Node.js', 'Express', 'RESTful APIs', 'Flask'] },
-  { group: 'Databases', items: ['PostgreSQL', 'Supabase', 'MongoDB'] },
-  { group: 'AI/ML & APIs', items: ['Claude API', 'RAG', 'Ollama', 'scikit-learn', 'pandas', 'NumPy'] },
+  { group: 'Frontend', items: ['React', 'Next.js', 'Tailwind CSS', 'Vite'] },
+  { group: 'Backend & Databases', items: ['RESTful APIs', 'PostgreSQL', 'Supabase'] },
+  { group: 'AI', items: ['Claude API', 'RAG'] },
   { group: 'Tools & Platforms', items: ['Git', 'GitHub', 'Vercel', 'Google Apps Script', 'Arduino', 'ESP32'] },
 ]
 

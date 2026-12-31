@@ -4,7 +4,7 @@ import { ArrowUpRight } from '@phosphor-icons/react'
 import { experience } from '../content'
 import PanelRow from './PanelRow'
 import { useMedia } from './motion'
-import { Bullets, Section, panel, textLink } from './ui'
+import { Bullets, Section, TechStack, panel, textLink } from './ui'
 
 // The timeline fill's leading edge and each dot both key off this line on the screen.
 const LINE = '70%'
@@ -42,6 +42,7 @@ const workCard = (job) => (
   <div className={panel}>
     <div className="p-5 md:p-6">
       <Bullets items={job.bullets} />
+      {job.stack && <TechStack name={job.company} items={job.stack} className="mt-6" />}
       {job.link && (
         <a href={job.link.href} className={`mt-5 inline-flex items-center gap-1 text-[15px] ${textLink}`}>
           {job.link.label}
